@@ -73,19 +73,17 @@ export default async function ProjectsPage({ searchParams }) {
             </div>
             {visible.length > 0 ? <GalleryViewer photos={visible}>
               {visible.map(({ src, title, alt, description, id }, index) => (
-                <figure key={id} id={`ornek-${id}`}>
-                  <a href={galleryImageUrl(src, { width: 1600 })} data-photo={index} aria-label={`${title} fotoğrafını büyüt`}>
-                    <Image src={src} alt={alt || title} fill
+                <article key={id} id={`ornek-${id}`} className="home-project-entry">
+                  <a className="home-project-link" href={galleryImageUrl(src, { width: 1600 })}
+                    data-photo={index} aria-label={`${title} fotoğrafını büyüt`}>
+                    <Image className="home-project-image" src={src} alt={alt || title} width={600} height={900}
                       sizes="(max-width: 480px) calc(50vw - 24px), (max-width: 760px) calc(50vw - 26px), (max-width: 1050px) 31vw, (max-width: 1208px) 23vw, 278px" />
-                    <span className="project-photo-overlay" aria-hidden="true">
-                      <span>Fotoğrafı aç <span>↗</span></span>
-                    </span>
+                    <div className="home-project-copy">
+                      <h3>{title}</h3>
+                      {description?.trim() && <p>{description}</p>}
+                    </div>
                   </a>
-                  <figcaption>
-                    <strong>{title}</strong>
-                    {description && <p>{description}</p>}
-                  </figcaption>
-                </figure>
+                </article>
               ))}
             </GalleryViewer> : <p>{available ? "Galeride henüz fotoğraf yok." : "Galeri fotoğrafları şu anda görüntülenemiyor."}</p>}
             {pages > 1 && <nav className="store-pagination projects-pagination" aria-label="Galeri sayfaları">

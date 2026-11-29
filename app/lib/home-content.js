@@ -55,12 +55,13 @@ export function homeContent(catalog) {
       ...saved[section],
     },
   ]));
+  const removedSlideIds = new Set(saved.removedSlideIds ?? []);
   const slides = [
     ...slideDefaults.map(([id, title, description, alt, objectPosition]) => ({
       id, title, description, alt, objectPosition, image: `/assets/hero-${id}.webp`,
       ...saved.slides?.[id],
-    })),
-    ...Object.entries(saved.slides ?? {}).filter(([id]) => !homeSlideIds.includes(id))
+    })).filter(({ id }) => !removedSlideIds.has(id)),
+    ...Object.entries(saved.slides ?? {}).filter(([id]) => !homeSlideIds.includes(id) && !removedSlideIds.has(id))
       .map(([id, slide]) => ({ ...slide, id })),
   ];
   const orderedSlides = orderedHomeItems(slides, saved.slideOrder, []);

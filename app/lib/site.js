@@ -14,5 +14,5 @@ export const site = {
     full: "19 Mayıs Mahallesi, 667. Sokak 5/2 B, Tekkeköy / Samsun",
   },
   instagram: "https://www.instagram.com/cl.isitma.sistemleri",
-  url: "https://www.clisitmasogutma.com",
+  url: "https://clisitmasogutmasistemleri.com",
 };

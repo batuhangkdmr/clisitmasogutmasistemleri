@@ -44,7 +44,6 @@ function CategoryEditor({ category, categories, parentId }) {
         <input type="hidden" name="id" value={category?.id || ""} />
         <div className="admin-fields">
           <label>Kategori adı<input name="name" defaultValue={category?.name} maxLength={90} required /></label>
-          <label>Bağlantı adresi<input name="slug" defaultValue={category?.slug} maxLength={120} placeholder="Boş bırakılırsa addan oluşturulur" /></label>
           <label>Üst kategori<select name="parentId" defaultValue={parent?.id || ""}>
             <option value="">Ana kategori</option>
             {eligibleParents.map((item) => <option key={item.id} value={item.id}>{categoryLabel(categories, item.id)}</option>)}

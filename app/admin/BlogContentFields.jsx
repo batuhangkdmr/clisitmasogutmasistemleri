@@ -49,7 +49,7 @@ export default function BlogContentFields({ initialBody, initialService, initial
           <label htmlFor={editorId}>Yazı içeriği
             <textarea id={editorId} ref={editor} name="body" value={body} onChange={(event) => setBody(event.target.value)}
               maxLength={bodyLimit} rows={13} required />
-            <small>Alt başlıktan sonra metni yazın. Mevcut bir başlığı düzenlemek için “## ” ile başlayan satırı değiştirin. Liste maddeleri “- ” ile başlar.</small>
+            <small>Alt başlıktan sonra metni yazın. Mevcut bir başlığı düzenlemek için “## ” ile başlayan satırı değiştirin. Liste maddeleri “- ” ile başlar. Bağlantı için [görünen metin](https://ornek.com) yazın.</small>
           </label>
         </div>
         <div className="admin-blog-preview">

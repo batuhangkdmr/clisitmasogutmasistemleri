@@ -4,29 +4,26 @@ import { cache } from "react";
 import Breadcrumb from "../components/Breadcrumb";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import { blogPath, publishedBlogPosts } from "../lib/blog";
+import { blogPagePath, blogPageSize, blogPath, publishedBlogPosts } from "../lib/blog";
 import { readCatalog } from "../lib/catalog-store";
 import { pageMetadata } from "../lib/seo";
 import { services } from "../lib/services";
 import BlogCard from "./BlogCard";
 
-const pageSize = 12;
-const pagePath = (page) => page === 1 ? "/blog" : `/blog?sayfa=${page}`;
-
 const getPage = cache(async (requested) => {
   if (requested !== undefined && (typeof requested !== "string" || !/^[1-9]\d*$/.test(requested))) notFound();
   const allPosts = publishedBlogPosts(await readCatalog());
   const page = requested === undefined ? 1 : Number(requested);
-  const pageCount = Math.max(1, Math.ceil(allPosts.length / pageSize));
+  const pageCount = Math.max(1, Math.ceil(allPosts.length / blogPageSize));
   if (page > pageCount) notFound();
-  const offset = (page - 1) * pageSize;
-  return { allPosts, posts: allPosts.slice(offset, offset + pageSize), page, pageCount };
+  const offset = (page - 1) * blogPageSize;
+  return { allPosts, posts: allPosts.slice(offset, offset + blogPageSize), page, pageCount };
 });
 
 export async function generateMetadata({ searchParams }) {
   const { page } = await getPage((await searchParams).sayfa);
   return pageMetadata({
-    path: pagePath(page),
+    path: blogPagePath(page),
     title: page === 1 ? "Samsun Isıtma ve Soğutma Blogu" : `Samsun Isıtma ve Soğutma Blogu – Sayfa ${page}`,
     description: page === 1
       ? "Samsun Tekkeköy’de klima, kombi, ısı pompası ve tesisat seçimi hakkında CL Isıtma’nın saha notlarını ve kullanım rehberlerini okuyun."
@@ -75,12 +72,13 @@ export default async function BlogPage({ searchParams }) {
             </div>
           ) : <p>Yayında yazı bulunmuyor.</p>}
           {pageCount > 1 && <nav className="store-pagination blog-pagination" aria-label="Blog sayfaları">
-            {page > 1 && <Link href={pagePath(page - 1)}>Önceki</Link>}
+            {page > 1 && <Link href={blogPagePath(page - 1)}>Önceki</Link>}
             {pageLinks.map((number) => (
-              <Link key={number} href={pagePath(number)} aria-label={`Sayfa ${number}`}
+              <Link key={number} href={blogPagePath(number)} aria-label={`Sayfa ${number}`}
                 aria-current={number === page ? "page" : undefined}>{number}</Link>
             ))}
-            {page < pageCount && <Link href={pagePath(page + 1)}>Sonraki</Link>}
+            {page < pageCount && <Link href={blogPagePath(page + 1)}>Sonraki</Link>}
+
           </nav>}
           <section className="blog-help">
             <div>

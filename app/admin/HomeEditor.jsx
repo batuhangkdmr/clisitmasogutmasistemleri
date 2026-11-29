@@ -2,7 +2,8 @@ import Image from "next/image";
 import { galleryPhotos } from "../lib/gallery";
 import { homeContent, homeFields, orderedHomeItems, selectHomeProducts } from "../lib/home-content";
 import { productImages } from "../lib/product-images";
-import { retryCatalogMediaCleanup, saveHomeSection, saveHomeSlideOrder } from "./actions";
+import { deleteHomeSlide, retryCatalogMediaCleanup, saveHomeSection, saveHomeSlideOrder } from "./actions";
+import DeleteProduct from "./DeleteProduct";
 import EditorForm from "./EditorForm";
 import HomeOrderFields from "./HomeOrderFields";
 import ImagePicker from "./ImagePicker";
@@ -72,6 +73,8 @@ export default function HomeEditor({ catalog, status }) {
           <details key={slide.id}>
             <summary>{index + 1}. {slide.title}</summary>
             <HomeSectionForm key={JSON.stringify(slide)} section="slide" settings={slide} slideId={slide.id} />
+            <DeleteProduct id={slide.id} name={slide.title} action={deleteHomeSlide}
+              label="slaytı" location="carouselden" />
           </details>
         ))}
         <details>
