@@ -166,11 +166,11 @@ export default async function Home() {
             <div className="home-section-head">
               <div>
                 <h2>İhtiyaçlarınıza özel çözümler</h2>
-                <p>Doğru sistemi seçmek için kullanım alanınızı, mevcut tesisatınızı ve bütçenizi ücretsiz keşifte birlikte değerlendiriyoruz.</p>
+                <p>Samsun ve Tekkeköy’de ısıtma ve soğutma sistemleri için klima, kombi ve ısı pompası seçeneklerini kullanım alanınıza, tesisatınıza ve bütçenize göre birlikte değerlendiriyoruz.</p>
               </div>
             </div>
             <div className="home-solutions-grid">
-              {services.map(({ slug, title, summary, photo, cardPhotoCrop, companionPhoto, photoPairRatios, position }) => (
+              {services.map(({ slug, title, summary, photo, alt, cardPhotoCrop, companionPhoto, companionAlt, photoPairRatios, position }) => (
                 <article key={slug}>
                   <Link className="home-solution" href={servicePath(slug)}>
                     {companionPhoto ? (
@@ -182,14 +182,14 @@ export default async function Home() {
                           const share = ratio / (photoPairRatios[0] + photoPairRatios[1]);
                           return (
                             <div key={src} className="home-solution-photo-pane" style={{ aspectRatio: ratio }}>
-                              <Image src={croppedSrc ?? src} alt="" fill unoptimized={Boolean(croppedSrc)}
+                              <Image src={croppedSrc ?? src} alt={index === 0 ? alt : companionAlt} fill unoptimized={Boolean(croppedSrc)}
                                 sizes={`(max-width: 480px) ${Math.ceil(share * 100)}vw, (max-width: 900px) ${Math.ceil(share * 50)}vw, (max-width: 1200px) ${Math.ceil(share * 28)}vw, ${Math.ceil(share * 320)}px`} />
                             </div>
                           );
                         })}
                       </div>
                     ) : <div className="home-solution-photo">
-                      <Image src={photo} alt="" fill
+                      <Image src={photo} alt={alt} fill
                         sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 900px) 46vw, 275px"
                         style={{ "--solution-photo-position": position }} />
                     </div>}
@@ -202,7 +202,7 @@ export default async function Home() {
                 </article>
               ))}
               <article className="home-solution-cta">
-                <h3>Ücretsiz yerinde keşif</h3>
+                <h3>Adresinizde keşif ve teklif</h3>
                 <p>Mekânınıza uygun sistemi ve bütçenize göre seçenekleri birlikte belirleyelim.</p>
                 <a className="button light" href="#iletisim">Keşif iste <span aria-hidden="true">→</span></a>
               </article>

@@ -365,6 +365,7 @@ export async function saveBlogPost(form, keepValuesOnError = false) {
       old?.cover ? { ...old.cover, alt: alt || old.cover.alt } : null;
     const post = {
       ...old, ...fields, id: postId, slug, cover, updatedAt: now,
+      ...(!old && { createdAt: now }),
       publishedAt: old?.publishedAt ?? (fields.status === "published" && !old?.dateLabel ? now : null),
     };
     catalog.blogPosts = old ? posts.map((entry) => entry.id === id ? post : entry) : [...posts, post];

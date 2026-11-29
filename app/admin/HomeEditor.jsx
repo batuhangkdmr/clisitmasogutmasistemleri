@@ -59,28 +59,46 @@ export default function HomeEditor({ catalog, status }) {
         </form>
       )}
       <section className="admin-panel">
-        <h2>Carousel</h2>
-        <HomeSectionForm key={JSON.stringify(hero)} section="hero" settings={hero} />
-        <details>
-          <summary>Slayt sırasını değiştir</summary>
-          <EditorForm key={JSON.stringify(slideIds)} save={saveHomeSlideOrder}>
-            <HomeOrderFields reorderOnly initialIds={slideIds}
-              choices={slides.map(({ id, title, image }) => ({ id, label: title, src: image }))} />
-            <button className="button primary" type="submit">Slayt sırasını kaydet</button>
-          </EditorForm>
-        </details>
-        {slides.map((slide, index) => (
-          <details key={slide.id}>
-            <summary>{index + 1}. {slide.title}</summary>
-            <HomeSectionForm key={JSON.stringify(slide)} section="slide" settings={slide} slideId={slide.id} />
-            <DeleteProduct id={slide.id} name={slide.title} action={deleteHomeSlide}
-              label="slaytı" location="carouselden" />
+        <h2>Ana sayfa üst slider’ı</h2>
+        <p className="admin-home-location">Sayfanın en üstünde · Açılışta 1. slayt görünür</p>
+        <div className="admin-home-carousel-tools">
+          <details>
+            <summary>Ortak üst etiketi düzenle</summary>
+            <HomeSectionForm key={JSON.stringify(hero)} section="hero" settings={hero} />
           </details>
-        ))}
-        <details>
-          <summary>Yeni slayt ekle</summary>
-          <HomeSectionForm section="slide" settings={{}} />
-        </details>
+          <details>
+            <summary>Slayt sırasını değiştir</summary>
+            <EditorForm key={JSON.stringify(slideIds)} save={saveHomeSlideOrder}>
+              <HomeOrderFields reorderOnly initialIds={slideIds}
+                choices={slides.map(({ id, title, image }) => ({ id, label: title, src: image }))} />
+              <button className="button primary" type="submit">Slayt sırasını kaydet</button>
+            </EditorForm>
+          </details>
+          <details>
+            <summary>+ Yeni slayt ekle</summary>
+            <HomeSectionForm section="slide" settings={{}} />
+          </details>
+        </div>
+        <div className="admin-home-slides">
+          {slides.map((slide, index) => (
+            <details key={slide.id} className="admin-home-slide">
+              <summary>
+                <span className="admin-home-slide-image">
+                  <Image src={slide.image} alt="" fill sizes="76px" style={{ objectPosition: slide.objectPosition }} />
+                </span>
+                <span className="admin-home-slide-copy">
+                  <span>{index === 0 ? "1. slayt · Açılış" : `${index + 1}. slayt`}</span>
+                  <strong>{slide.title}</strong>
+                </span>
+              </summary>
+              <div className="admin-home-slide-editor">
+                <HomeSectionForm key={JSON.stringify(slide)} section="slide" settings={slide} slideId={slide.id} />
+                <DeleteProduct id={slide.id} name={slide.title} action={deleteHomeSlide}
+                  label="slaytı" location="carouselden" />
+              </div>
+            </details>
+          ))}
+        </div>
       </section>
       <section className="admin-panel">
         <h2>Carousel altındaki iletişim ve adres</h2>
@@ -91,13 +109,15 @@ export default function HomeEditor({ catalog, status }) {
         <HomeSectionForm key={JSON.stringify(about)} section="about" settings={about} />
       </section>
       <section className="admin-panel">
-        <h2>Projelerimiz</h2>
+        <h2>Projelerimiz carousel’i</h2>
+        <p className="admin-home-location">Ana sayfada Hakkımızda bölümünden sonra · {projectIds.length} fotoğraf</p>
         <HomeSectionForm key={JSON.stringify([projects, projectIds])} section="projects" settings={projects}>
           <HomeOrderFields label="Galeriden fotoğraf seçin" choices={projectChoices} initialIds={projectIds} />
         </HomeSectionForm>
       </section>
       <section className="admin-panel">
-        <h2>Ürünlerimiz</h2>
+        <h2>Ürünlerimiz carousel’i</h2>
+        <p className="admin-home-location">Ana sayfada Projelerimiz bölümünden sonra · {productIds.length} ürün</p>
         <HomeSectionForm key={JSON.stringify([products, productIds])} section="products" settings={products}>
           <HomeOrderFields label="Yayındaki ürünlerden seçin" choices={productChoices} initialIds={productIds} />
         </HomeSectionForm>
