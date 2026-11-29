@@ -61,6 +61,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="tr" className={sans.variable}>
+      <head><link rel="preconnect" href="https://res.cloudinary.com" /></head>
       <body>
         <script
           type="application/ld+json"

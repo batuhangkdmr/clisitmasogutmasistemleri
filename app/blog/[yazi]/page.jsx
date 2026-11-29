@@ -6,7 +6,7 @@ import Breadcrumb from "../../components/Breadcrumb";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import WhatsAppButton from "../../components/WhatsAppButton";
-import { blogDate, blogPath, publishedBlogPosts } from "../../lib/blog";
+import { blogDate, blogDateTime, blogPath, publishedBlogPosts } from "../../lib/blog";
 import { articleBlocks, inlineParts } from "../../lib/blog-content";
 import { readCatalog } from "../../lib/catalog-store";
 import { mediaUrl } from "../../lib/cloudinary-loader";
@@ -76,6 +76,7 @@ function ArticleBody({ blocks }) {
 
 export default async function BlogPostPage({ params }) {
   const { post, posts } = await lookup((await params).yazi);
+  const dateTime = blogDateTime(post);
   const path = blogPath(post.slug);
   const url = new URL(path, site.url).href;
   const service = services.find(({ slug }) => slug === post.serviceSlug);
@@ -107,12 +108,13 @@ export default async function BlogPostPage({ params }) {
                 <h1>{post.title}</h1>
                 <p className="blog-article-lead">{post.summary}</p>
                 <p className="blog-entry-meta"><Link href="/kurumsal">{site.shortName}</Link>
-                  {post.publishedAt ? <time dateTime={post.publishedAt}>{blogDate(post)}</time> : <span>{blogDate(post)}</span>}
+                  {dateTime ? <time dateTime={dateTime}>{blogDate(post)}</time> : <span>{blogDate(post)}</span>}
                 </p>
                 <Link className="button primary" href="/iletisim#iletisim-formu">Ücretsiz keşif iste <span aria-hidden="true">→</span></Link>
               </div>
               {post.cover && <div className="blog-article-photo">
                 <Image src={post.cover.src} alt={post.cover.alt} fill
+                  style={{ objectPosition: post.cover.objectPosition }}
                   sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1208px) 47vw, 550px" preload />
               </div>}
             </header>

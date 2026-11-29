@@ -2,6 +2,7 @@
 
 import Image, { getImageProps } from "next/image";
 import { useEffect, useState } from "react";
+import { site } from "../lib/site";
 
 const { props: { srcSet: desktopBoilerSrcSet } } = getImageProps({
   src: "/assets/hero-kombi-desktop.webp",
@@ -11,21 +12,21 @@ const { props: { srcSet: desktopBoilerSrcSet } } = getImageProps({
 });
 
 export default function HomeHero({ slides, eyebrow }) {
-  const [carousel, setCarousel] = useState({ index: 0, direction: 0, pending: null, ready: [], failed: [] });
-  const { index, direction, pending, ready, failed } = carousel;
+  const [carousel, setCarousel] = useState({ index: 0, previous: null, pending: null, ready: [], failed: [] });
+  const { index, previous, pending, ready, failed } = carousel;
   const firstSettled = ready.includes(0) || failed.includes(0);
   const next = nextSlide(index, 1, failed, slides.length);
 
   useEffect(() => {
     if (!firstSettled || pending || next === index) return;
-    const timer = window.setTimeout(() => setCarousel((current) => requestSlide(current, next, 1)), 3000);
+    const timer = window.setTimeout(() => setCarousel((current) => requestSlide(current, next)), 3000);
     return () => window.clearTimeout(timer);
   }, [firstSettled, index, next, pending]);
 
   function move(offset) {
     setCarousel((current) => {
       const from = current.pending?.index ?? current.index;
-      return requestSlide(current, nextSlide(from, offset, current.failed, slides.length), offset);
+      return requestSlide(current, nextSlide(from, offset, current.failed, slides.length));
     });
   }
 
@@ -35,7 +36,7 @@ export default function HomeHero({ slides, eyebrow }) {
       const field = loaded ? "ready" : "failed";
       const updated = { ...current, [field]: [...current[field], position] };
       if (current.pending?.index !== position) return updated;
-      return loaded ? { ...updated, ...current.pending, pending: null } : { ...updated, pending: null };
+      return loaded ? requestSlide(updated, position) : { ...updated, pending: null };
     });
   }
 
@@ -50,7 +51,7 @@ export default function HomeHero({ slides, eyebrow }) {
 
   return (
     <section className="home-hero" id="ana-sayfa" aria-labelledby="home-hero-title">
-      <div className="home-hero-visual">
+      <div className="home-hero-visual" data-transition={previous !== null}>
         {slides.map(({ id, image, alt, objectPosition }, position) => {
           const shouldLoad = position === 0 || position === index || ready.includes(position) ||
             position === pending?.index || (firstSettled && !pending && position === next);
@@ -65,7 +66,7 @@ export default function HomeHero({ slides, eyebrow }) {
             className: "home-hero-photo",
             style: { objectPosition },
             "data-active": position === index,
-            "data-direction": position === index ? direction : 0,
+            "data-previous": position === previous,
           };
           if (id === "kombi" && image === "/assets/hero-kombi.webp") {
             return (
@@ -82,12 +83,12 @@ export default function HomeHero({ slides, eyebrow }) {
         })}
       </div>
       <div className="container home-hero-inner">
-        <p className="home-kicker">{eyebrow}</p>
-        <h1 id="home-hero-title" className="home-hero-copy-stack">
+        <h1 id="home-hero-title" className="home-kicker">{eyebrow} · {site.address.city}</h1>
+        <p className="home-hero-slide-title home-hero-copy-stack">
           {slides.map(({ id, title }, position) => (
             <span key={id} data-active={position === index}>{title}</span>
           ))}
-        </h1>
+        </p>
         <p className="home-hero-summary home-hero-copy-stack">
           {slides.map(({ id, description }, position) => (
             <span key={id} data-active={position === index}>{description}</span>
@@ -104,7 +105,7 @@ export default function HomeHero({ slides, eyebrow }) {
         {slides.map(({ id, title }, position) => (
           <button key={id} type="button" className="home-slider-line" aria-label={title}
             aria-current={index === position ? "true" : undefined}
-            onClick={() => setCarousel((current) => requestSlide(current, position, Math.sign(position - current.index)))} />
+            onClick={() => setCarousel((current) => requestSlide(current, position))} />
         ))}
       </div>
     </section>
@@ -119,10 +120,11 @@ function nextSlide(index, direction, failed, count) {
   return index;
 }
 
-function requestSlide(current, index, direction) {
+function requestSlide(current, index) {
   if (current.failed.includes(index)) return current;
-  if (index === current.index || current.ready.includes(index)) {
-    return { ...current, index, direction, pending: null };
+  if (index === current.index) return { ...current, pending: null };
+  if (current.ready.includes(index)) {
+    return { ...current, index, previous: current.index, pending: null };
   }
-  return { ...current, pending: { index, direction } };
+  return { ...current, pending: { index } };
 }
