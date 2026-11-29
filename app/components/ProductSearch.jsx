@@ -41,8 +41,14 @@ export default function ProductSearch({ onOpen }) {
 
   return (
     <>
-      <button className="dn-ikon-dugme" type="button" aria-label="Ürün ara" aria-haspopup="dialog" onClick={openSearch}>
+      <button
+        className="product-search-trigger"
+        type="button"
+        aria-haspopup="dialog"
+        onClick={openSearch}
+      >
         <span className="product-search-icon" aria-hidden="true" />
+        <span className="product-search-trigger-label">Ürün ara</span>
       </button>
       <dialog ref={dialog} className="product-search-dialog" aria-labelledby="product-search-title"
         onKeyDown={(event) => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export function useHomeScrollReveal(railRef) {
   useEffect(() => {
@@ -32,7 +32,7 @@ export function useHomeScrollReveal(railRef) {
       }
     }
     watchSections();
-    // Streamed rails must register only after their own hydration.
+    // Streamed sections must register only after their own hydration.
     const updates = rail ? new window.MutationObserver(watchSections) : null;
     updates?.observe(rail, { childList: true, subtree: true });
     return () => {
@@ -40,6 +40,12 @@ export function useHomeScrollReveal(railRef) {
       observer.disconnect();
     };
   }, [railRef]);
+}
+
+export function HomeRevealContainer({ children }) {
+  const sectionRef = useRef(null);
+  useHomeScrollReveal(sectionRef);
+  return <div ref={sectionRef} className="container" data-home-reveal="section">{children}</div>;
 }
 
 export default function HomeScrollReveal() {

@@ -293,9 +293,6 @@ export default function SiteHeaderNav({ serviceItems }) {
                   {phone.display}
                 </a>
               ))}
-              <a className="mobile-menu-cta" href="/#iletisim" onClick={closeAll}>
-                Ücretsiz keşif iste <b>→</b>
-              </a>
             </div>
             <a className="bcy-nav" href="https://bariscanyonel.com" target="_blank" rel="noopener noreferrer">
               Media: <strong>BCY DİJİTAL</strong> ↗

@@ -37,7 +37,7 @@ function slugify(input) {
 
 function uniqueSlug(items, slug, id) {
   if (items.some((item) => item.slug === slug && item.id !== id)) {
-    throw new InputError("Bu bağlantı adresi kullanılıyor. Farklı bir adres yazın.");
+    throw new InputError("Bu ada veya bağlantıya sahip bir kayıt zaten var. Farklı bir ad kullanın.");
   }
 }
 
@@ -169,6 +169,23 @@ export async function saveHomeSlideOrder(form, keepValuesOnError = false) {
     const home = catalog.home ??= {};
     home.slideOrder = ids;
   }, "", keepValuesOnError);
+}
+
+export async function deleteHomeSlide(form) {
+  await adminOnly();
+  const id = String(form.get("id") ?? "");
+  await mutate("anasayfa", "", (catalog) => {
+    if (form.get("confirmation") !== "delete") throw new InputError("Slaytı silmek için işlemi onaylayın.");
+    const current = homeContent(catalog).slides;
+    if (!current.some((slide) => slide.id === id)) throw new InputError("Slayt bulunamadı. Listeyi yenileyin.");
+    if (current.length <= 1) throw new InputError("En az bir carousel slaytı kalmalı.");
+    const home = catalog.home ??= {};
+    if (home.slides?.[id]) delete home.slides[id];
+    home.removedSlideIds = [...new Set([...(home.removedSlideIds ?? []), id])];
+    if (Array.isArray(home.slideOrder)) {
+      home.slideOrder = home.slideOrder.filter((slideId) => slideId !== id);
+    }
+  }, "");
 }
 
 export async function saveHomeSection(form, keepValuesOnError = false) {
@@ -406,7 +423,7 @@ export async function saveCategory(form, keepValuesOnError = false) {
   return mutate("kategoriler", id, (catalog) => {
     const old = id ? find(catalog.categories, id) : null;
     const name = value(form, "name", 90, true);
-    const slug = slugify(value(form, "slug", 120) || name);
+    const slug = slugify(name);
     uniqueSlug(catalog.categories, slug, id);
     const parentId = value(form, "parentId", 36) || null;
     if (parentId) find(catalog.categories, parentId);

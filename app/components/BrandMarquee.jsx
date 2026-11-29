@@ -2,6 +2,7 @@ import Image from "next/image";
 import { connection } from "next/server";
 import { readCatalog } from "../lib/catalog-store";
 import { partnerBrands } from "../lib/partner-brands";
+import { HomeRevealContainer } from "./HomeScrollReveal";
 
 function BrandRow({ logos, reverse }) {
   return (
@@ -30,12 +31,12 @@ export default async function BrandMarquee() {
 
   return (
     <section className="home-section home-brands" aria-labelledby="home-brands-title">
-      <div className="container" data-home-reveal="pending">
+      <HomeRevealContainer>
         <h2 id="home-brands-title">Çalıştığımız Markalar</h2>
         <p>Isıtma ve soğutma ihtiyaçlarınız için farklı marka ve model seçenekleri sunuyoruz.</p>
         <BrandRow logos={logos.slice(0, split)} />
         {split < logos.length && <BrandRow logos={logos.slice(split)} reverse />}
-      </div>
+      </HomeRevealContainer>
     </section>
   );
 }

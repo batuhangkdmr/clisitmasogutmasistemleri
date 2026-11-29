@@ -1,7 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { adminConfigured, isAdmin } from "../../lib/admin-auth";
-import { login } from "../actions";
+import LoginForm from "./LoginForm";
 
 const messages = {
   config: "Admin hesabı henüz yapılandırılmadı.",
@@ -16,17 +17,23 @@ export default async function AdminLogin({ searchParams }) {
   const message = !adminConfigured() ? messages.config : Object.hasOwn(messages, durum) ? messages[durum] : "";
   return (
     <div className="admin-login">
-      <section className="admin-panel">
-        <p className="home-kicker">CL Isıtma</p>
-        <h1>Katalog yönetimi</h1>
-        <p className="store-muted">Ürünleri ve kategorileri yönetmek için giriş yapın.</p>
+      <div className="admin-login-glow" aria-hidden="true" />
+      <section className="admin-panel admin-login-card">
+        <header className="admin-login-brand">
+          <Image
+            className="admin-login-logo"
+            src="/assets/cl-logo-transparent.png"
+            alt="CL Isıtma Sistemleri & Tesisat"
+            width={168}
+            height={156}
+            priority
+          />
+          <h1>Yönetim paneli</h1>
+          <p>Ürün, galeri ve içerik yönetimine giriş yapın.</p>
+        </header>
         {message && <p className="admin-notice" role="alert">{message}</p>}
-        <form className="admin-form" action={login}>
-          <label>Kullanıcı adı<input name="username" autoComplete="username" maxLength={100} required /></label>
-          <label>Parola<input type="password" name="password" autoComplete="current-password" maxLength={256} required /></label>
-          <button className="button primary" type="submit">Giriş yap</button>
-        </form>
-        <Link className="home-text-link" href="/urunler">Ürün kataloğuna dön →</Link>
+        <LoginForm />
+        <Link className="admin-login-back" href="/urunler">← Kataloğa dön</Link>
       </section>
     </div>
   );

@@ -7,7 +7,7 @@ import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
 import WhatsAppButton from "../../components/WhatsAppButton";
 import { blogDate, blogPath, publishedBlogPosts } from "../../lib/blog";
-import { articleBlocks } from "../../lib/blog-content";
+import { articleBlocks, inlineParts } from "../../lib/blog-content";
 import { readCatalog } from "../../lib/catalog-store";
 import { mediaUrl } from "../../lib/cloudinary-loader";
 import { pageMetadata } from "../../lib/seo";
@@ -54,14 +54,23 @@ export async function generateMetadata({ params }) {
   };
 }
 
+function InlineText({ text }) {
+  return inlineParts(text).map((part, index) => {
+    if (part.type === "link") {
+      return <a key={index} href={part.href} rel="noopener noreferrer" target="_blank">{part.label}</a>;
+    }
+    return <span key={index}>{part.value}</span>;
+  });
+}
+
 function ArticleBody({ blocks }) {
   return blocks.map(({ text, id, heading }) => {
       if (heading) return <h2 id={id} key={id}>{heading}</h2>;
       const lines = text.split(/\r?\n/);
       if (lines.every((line) => line.startsWith("- "))) {
-        return <ul key={id}>{lines.map((line, position) => <li key={position}>{line.slice(2)}</li>)}</ul>;
+        return <ul key={id}>{lines.map((line, position) => <li key={position}><InlineText text={line.slice(2)} /></li>)}</ul>;
       }
-      return <p key={id}>{text}</p>;
+      return <p key={id}><InlineText text={text} /></p>;
     });
 }
 

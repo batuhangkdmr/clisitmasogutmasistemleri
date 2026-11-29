@@ -31,6 +31,9 @@ export const metadata = {
     icon: mediaUrl("/icon.png", { width: 64, format: "png" }),
     apple: mediaUrl("/icon.png", { width: 180, format: "png" }),
   },
+  verification: {
+    google: "7eg3VGOK3rCUTj0D48PvX6b5frwREUs9FcQEnTbTrAM",
+  },
 };
 
 export default function RootLayout({ children }) {

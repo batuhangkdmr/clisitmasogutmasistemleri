@@ -11,6 +11,7 @@ import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 import WhatsAppButton from "./components/WhatsAppButton";
 import { publishedCatalog, readCatalog } from "./lib/catalog-store";
+import { cloudinaryAssetUrl } from "./lib/cloudinary-loader";
 import { productPath } from "./lib/catalog-view";
 import { productImages } from "./lib/product-images";
 import { galleryPhotoUrl, galleryPhotos } from "./lib/gallery";
@@ -33,7 +34,7 @@ const faqs = [
   ["Hangi bölgede hizmet veriyorsunuz?", "Samsun’un Tekkeköy ilçesindeyiz. Adresiniz için keşif durumunu bize ulaşarak öğrenebilirsiniz."],
 ];
 
-const cardSizes = "(max-width: 700px) 46vw, (max-width: 1200px) 23vw, 275px";
+const cardSizes = "(max-width: 700px) calc(50vw - 24px), (max-width: 1200px) 23vw, 275px";
 
 async function HomeProjects() {
   await connection();
@@ -46,14 +47,14 @@ async function HomeProjects() {
     <CardRail id="projelerimiz" title="Projelerimiz" intro={projects.intro}
       action={<Link className="home-text-link" href="/galeri">Tüm proje fotoğraflarını gör <span aria-hidden="true">→</span></Link>}>
       {selected.map((photo) => (
-        <li key={photo.id} className="home-card">
+        <li key={photo.id} className="home-project-entry">
           <Link href={galleryPhotoUrl(photo, photo.index)} className="home-project-link">
-            <div className="home-card-photo">
-              <Image src={photo.src} alt={photo.alt || photo.title} fill sizes={cardSizes} />
-            </div>
-            <div className="home-card-body">
+            <Image className="home-project-image" src={photo.src} alt={photo.alt || photo.title}
+              width={600} height={900} sizes={cardSizes} />
+            <div className="home-project-copy">
               <h3>{photo.title}</h3>
-              <span className="home-text-link">İncele <span aria-hidden="true">→</span></span>
+              {photo.description?.trim() && <p>{photo.description}</p>}
+              <span className="home-text-link home-project-action">İncele <span aria-hidden="true" /></span>
             </div>
           </Link>
         </li>
@@ -169,13 +170,29 @@ export default async function Home() {
               </div>
             </div>
             <div className="home-solutions-grid">
-              {services.map(({ slug, title, summary, photo, position }) => (
+              {services.map(({ slug, title, summary, photo, cardPhotoCrop, companionPhoto, photoPairRatios, position }) => (
                 <article key={slug}>
                   <Link className="home-solution" href={servicePath(slug)}>
-                    <div className="home-solution-photo">
-                      <Image src={photo} alt="" fill sizes="(max-width: 480px) 90vw, (max-width: 900px) 46vw, 275px"
-                        style={{ objectPosition: position }} />
-                    </div>
+                    {companionPhoto ? (
+                      <div className="home-solution-photo-pair"
+                        style={{ gridTemplateColumns: photoPairRatios.map((ratio) => `minmax(0, ${ratio}fr)`).join(" ") }}>
+                        {[photo, companionPhoto].map((src, index) => {
+                          const croppedSrc = index === 0 && cardPhotoCrop ? cloudinaryAssetUrl(src, cardPhotoCrop) : null;
+                          const ratio = photoPairRatios[index];
+                          const share = ratio / (photoPairRatios[0] + photoPairRatios[1]);
+                          return (
+                            <div key={src} className="home-solution-photo-pane" style={{ aspectRatio: ratio }}>
+                              <Image src={croppedSrc ?? src} alt="" fill unoptimized={Boolean(croppedSrc)}
+                                sizes={`(max-width: 480px) ${Math.ceil(share * 100)}vw, (max-width: 900px) ${Math.ceil(share * 50)}vw, (max-width: 1200px) ${Math.ceil(share * 28)}vw, ${Math.ceil(share * 320)}px`} />
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : <div className="home-solution-photo">
+                      <Image src={photo} alt="" fill
+                        sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 900px) 46vw, 275px"
+                        style={{ "--solution-photo-position": position }} />
+                    </div>}
                     <div className="home-solution-copy">
                       <h3>{title}</h3>
                       <p>{summary}</p>
