@@ -9,15 +9,13 @@ import HomeHero from "./components/HomeHero";
 import HomeScrollReveal from "./components/HomeScrollReveal";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
-import WhatsAppButton from "./components/WhatsAppButton";
 import { publishedCatalog, readCatalog } from "./lib/catalog-store";
 import { cloudinaryAssetUrl } from "./lib/cloudinary-loader";
 import { productPath } from "./lib/catalog-view";
 import { productImages } from "./lib/product-images";
 import { galleryPhotoUrl, galleryPhotos } from "./lib/gallery";
 import { pageMetadata } from "./lib/seo";
-import { homeContent, orderedHomeItems, selectHomeProducts } from "./lib/home-content";
-import { site } from "./lib/site";
+import { contactPhoneHref, homeContent, orderedHomeItems, selectHomeProducts } from "./lib/home-content";
 import { servicePath, services } from "./lib/services";
 
 export const metadata = pageMetadata({
@@ -94,7 +92,8 @@ async function HomeProducts() {
 export default async function Home() {
   await connection();
   const { hero, slides, contact, about } = homeContent(await readCatalog());
-  const phone = site.phones[0];
+  const phoneHref = contactPhoneHref(contact.phone);
+  const emailHref = `mailto:${contact.email}`;
   return (
     <>
       <SiteHeader />
@@ -109,8 +108,8 @@ export default async function Home() {
             </svg>
             <div>
               <h2>{contact.title}</h2>
-              <a href={`tel:${contact.phone === site.phones[0].display ? site.phones[0].tel : contact.phone.replace(/[^+0-9]/g, "")}`}>{contact.phone}</a>
-              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              <a href={phoneHref}>{contact.phone}</a>
+              <a href={emailHref}>{contact.email}</a>
             </div>
           </div>
           <div className="home-hero-contact-detail">
@@ -222,9 +221,9 @@ export default async function Home() {
               </Suspense>
             </div>
             <address className="home-contact-info" id="hizmet-bolgelerimiz">
-              <div><span>Telefon</span><a href={`tel:${phone.tel}`}>{phone.display}</a></div>
-              <div><span>E-posta</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
-              <div><span>Adres</span><strong>{site.address.full}</strong></div>
+              <div><span>Telefon</span><a href={phoneHref}>{contact.phone}</a></div>
+              <div><span>E-posta</span><a href={emailHref}>{contact.email}</a></div>
+              <div><span>Adres</span><strong>{contact.address}</strong></div>
             </address>
           </div>
         </section>
@@ -271,7 +270,6 @@ export default async function Home() {
         </section>
       </main>
       <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }

@@ -31,6 +31,7 @@ export default function SiteHeaderNav({ serviceItems }) {
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(null);
+  const previousPathname = useRef(pathname);
   const navRef = useRef(null);
   const closeTimerRef = useRef(null);
   const baseId = useId();
@@ -61,11 +62,6 @@ export default function SiteHeaderNav({ serviceItems }) {
   };
 
   useEffect(() => {
-    document.body.classList.toggle("menu-is-open", menuOpen);
-    return () => document.body.classList.remove("menu-is-open");
-  }, [menuOpen]);
-
-  useEffect(() => {
     const onKey = (event) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
@@ -84,6 +80,8 @@ export default function SiteHeaderNav({ serviceItems }) {
   }, []);
 
   useEffect(() => {
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
     setMenuOpen(false);
     setOpenMenu(null);
     setMobileOpen(null);

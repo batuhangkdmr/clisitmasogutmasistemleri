@@ -241,6 +241,7 @@ export async function saveHomeSection(form, keepValuesOnError = false) {
     }
   }, "", true);
 
+  if (section === "contact" && result.next) revalidatePath("/iletisim");
   if (result.error && image) {
     const publicId = catalogImagePublicId(image.url);
     if (publicId) {

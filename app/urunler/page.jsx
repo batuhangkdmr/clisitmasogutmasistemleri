@@ -4,7 +4,6 @@ import Breadcrumb from "../components/Breadcrumb";
 import CatalogResults from "../components/CatalogResults";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { publishedCatalog } from "../lib/catalog-store";
 import { categoryTrail, matchingProducts, quoteUrl } from "../lib/catalog-view";
 import { catalogField as field, catalogPath as path, catalogResultPage, catalogResultsUrl, catalogUrl } from "../lib/catalog-results";
@@ -157,7 +156,6 @@ export default async function ProductsPage({ searchParams }) {
         </section>
       </main>
       <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }

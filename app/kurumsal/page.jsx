@@ -3,7 +3,6 @@ import Link from "next/link";
 import Breadcrumb from "../components/Breadcrumb";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { mediaUrl } from "../lib/cloudinary-loader";
 import { pageMetadata } from "../lib/seo";
 import { site } from "../lib/site";
@@ -116,7 +115,6 @@ export default function CorporatePage() {
         </section>
       </main>
       <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }
