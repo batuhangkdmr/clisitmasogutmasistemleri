@@ -16,9 +16,10 @@ export default function CatalogResults({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const activeRequest = useRef(null);
+  const resultsHeading = useRef(null);
   const { q, products, page, pages, hasProducts } = view;
 
-  const load = useCallback(async (query, sayfa, updateHistory) => {
+  const load = useCallback(async (query, sayfa, updateHistory, scrollToResults = false) => {
     activeRequest.current?.abort();
     const controller = new window.AbortController();
     activeRequest.current = controller;
@@ -37,6 +38,11 @@ export default function CatalogResults({
         if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== target) {
           window.history.pushState(null, "", target);
         }
+      }
+      if (scrollToResults) {
+        resultsHeading.current?.focus({ preventScroll: true });
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        resultsHeading.current?.scrollIntoView({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
       }
     } catch {
       if (!controller.signal.aborted) setError("Arama sonuçları yüklenemedi. Tekrar deneyin.");
@@ -64,11 +70,11 @@ export default function CatalogResults({
     };
   }, [kategori, marka, load]);
 
-  function followResultLink(event, query, nextPage) {
+  function followResultLink(event, query, nextPage, scrollToResults = false) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     setInput(query);
-    load(query, nextPage, true);
+    load(query, nextPage, true, scrollToResults);
   }
 
   const filters = [
@@ -80,7 +86,7 @@ export default function CatalogResults({
   return (
     <section className="catalog-results" aria-labelledby="catalog-heading">
       <div className="store-result-heading">
-        <h2 id="catalog-heading">{q ? "Arama sonuçları" : categoryName || "Tüm ürünler"}</h2>
+        <h2 id="catalog-heading" ref={resultsHeading} tabIndex={-1}>{q ? "Arama sonuçları" : categoryName || "Tüm ürünler"}</h2>
       </div>
       <div className="catalog-discovery">
         <form className="catalog-search" action={`${catalogPath}#catalog-heading`} role="search" aria-label="Ürün kataloğunda ara"
@@ -120,10 +126,10 @@ export default function CatalogResults({
           <div className="store-grid">{products.map((product) => <CatalogCard key={product.id} product={product} />)}</div>
           {pages > 1 && <nav className="store-pagination" aria-label="Ürün liste sayfaları">
             {page > 1 && <Link href={catalogResultsUrl({ q, kategori, marka, sayfa: page > 2 ? page - 1 : "" })} prefetch={false}
-              onClick={(event) => followResultLink(event, q, page - 1)}>← Önceki</Link>}
+              onClick={(event) => followResultLink(event, q, page - 1, true)}>← Önceki</Link>}
             <span>{page} / {pages}</span>
             {page < pages && <Link href={catalogResultsUrl({ q, kategori, marka, sayfa: page + 1 })} prefetch={false}
-              onClick={(event) => followResultLink(event, q, page + 1)}>Sonraki →</Link>}
+              onClick={(event) => followResultLink(event, q, page + 1, true)}>Sonraki →</Link>}
           </nav>}
         </> : <div className="store-empty">
           <h3>{!view.available ? "Kataloğa şu anda ulaşılamıyor" : emptyCategory ? "Bu kategoriye henüz ürün eklenmedi" : hasProducts ? "Filtrelere uygun ürün bulunamadı" : "Kataloğumuz hazırlanıyor"}</h3>

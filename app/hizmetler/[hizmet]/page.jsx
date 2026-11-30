@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import Breadcrumb from "../../components/Breadcrumb";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
-import WhatsAppButton from "../../components/WhatsAppButton";
 import { cloudinaryAssetUrl, mediaUrl } from "../../lib/cloudinary-loader";
 import { pageMetadata } from "../../lib/seo";
 import { servicePath, services } from "../../lib/services";
@@ -129,7 +128,6 @@ export default async function ServicePage({ params }) {
         </div>
       </main>
       <SiteFooter />
-      <WhatsAppButton showPhone />
     </>
   );
 }

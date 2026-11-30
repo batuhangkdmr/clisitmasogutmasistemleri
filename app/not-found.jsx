@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WhatsAppButton from "./components/WhatsAppButton";
 import { site } from "./lib/site";
 
 export default function NotFound() {
@@ -18,6 +19,7 @@ export default function NotFound() {
           </a>
         </div>
       </section>
+      <WhatsAppButton />
     </main>
   );
 }

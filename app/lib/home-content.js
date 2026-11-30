@@ -46,6 +46,11 @@ export const homeFields = {
 
 export const homeSlideIds = slideDefaults.map(([id]) => id);
 
+export function contactPhoneHref(phone) {
+  const standard = site.phones[0];
+  return `tel:${phone === standard.display ? standard.tel : phone.replace(/[^+0-9]/g, "")}`;
+}
+
 export function homeContent(catalog) {
   const saved = catalog.home ?? {};
   const sections = Object.fromEntries(["hero", "contact", "about", "projects", "products"].map((section) => [

@@ -101,7 +101,8 @@ export default function HomeEditor({ catalog, status }) {
         </div>
       </section>
       <section className="admin-panel">
-        <h2>Carousel altındaki iletişim ve adres</h2>
+        <h2>Ana sayfa ve İletişim bilgileri</h2>
+        <p className="admin-home-location">Telefon, e-posta ve adres ana sayfada ve İletişim sayfasında birlikte güncellenir.</p>
         <HomeSectionForm key={JSON.stringify(contact)} section="contact" settings={contact} />
       </section>
       <section className="admin-panel">

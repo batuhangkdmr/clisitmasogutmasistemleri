@@ -704,20 +704,6 @@ h2 {
 }
 .home-whatsapp-link:hover { background: #06643e; }
 .home-whatsapp-link svg { width: 31px; height: 31px; }
-.service-sticky-phone {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  color: white;
-  background: #075b96;
-  box-shadow: 0 4px 14px #092a4445;
-  order: -1;
-}
-.service-sticky-phone svg { width: 24px; height: 24px; }
-.service-sticky-phone:hover { background: #104570; }
 .home-whatsapp-hint {
   display: none;
   align-items: center;
@@ -1225,34 +1211,62 @@ section[id], .detail-grid article[id], .product-card[id] { scroll-margin-top: 11
 }
 .detail-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 .detail-grid article {
   border: 1px solid var(--line);
-  padding: 27px 23px;
-  min-height: 210px;
-  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border-radius: 16px;
+  background: #fff;
+  min-width: 0;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
 .detail-grid article:hover {
   box-shadow: 0 14px 28px #0a527014;
   border-color: #a9dfed;
   z-index: 1;
 }
-.detail-grid span {
-  color: var(--blue);
-  font: 800 12px var(--font-sans), sans-serif;
-  letter-spacing: 1px;
+.service-index-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+  color: var(--navy);
+  border-radius: inherit;
+}
+.service-index-card:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.service-index-card-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  background: #eaf3f8;
+}
+.service-index-card-photo img { object-fit: cover; }
+.service-index-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px;
+}
+.service-index-card-copy > span {
+  margin-top: auto;
+  color: #0962a6;
+  font-size: 13px;
+  font-weight: 750;
 }
 .detail-grid h2 {
   font-size: 20px;
-  margin: 26px 0 12px;
+  margin: 0 0 8px;
 }
 .detail-grid p {
   font-size: 14px;
-  color: var(--muted);
+  color: #526d80;
   line-height: 1.6;
+  margin: 0 0 14px;
 }
+@media (max-width: 950px) { .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .detail-grid { grid-template-columns: minmax(0, 1fr); } }
 .page-image {
   display: block;
   width: 100%;
@@ -1704,7 +1718,6 @@ section[id], .detail-grid article[id], .product-card[id] { scroll-margin-top: 11
 @media (max-width: 1024px) {
   .topbar { display: none; }
   html { overflow-x: clip; overscroll-behavior-x: none; }
-  html:has(body.menu-is-open) { overflow-y: hidden; }
   .logo-text { display: flex; }
   .header {
     --mobile-nav-height: 80px;
@@ -1712,8 +1725,6 @@ section[id], .detail-grid article[id], .product-card[id] { scroll-margin-top: 11
     top: 0;
     height: var(--mobile-nav-height);
     z-index: 30;
-    /* Kapalı mobil menü sağdan kaydırılarak gizlendiği için header'ın genişliğini büyütmesin. */
-    overflow-x: clip;
   }
   .header.is-scrolled { backdrop-filter: none; }
   .nav { gap: 12px; }
@@ -1776,19 +1787,18 @@ section[id], .detail-grid article[id], .product-card[id] { scroll-margin-top: 11
     overscroll-behavior-y: contain;
     background: linear-gradient(145deg, #f9fdff, #e7f6fb) !important;
     flex-direction: column !important;
+    justify-content: flex-start;
     align-items: stretch !important;
     gap: 0 !important;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translateX(100%);
-    transition: transform .28s ease, opacity .28s ease, visibility .28s;
+    transition: opacity .18s ease, visibility .18s;
   }
   .primary-nav.open {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(0);
     box-shadow: none;
   }
   @media (prefers-reduced-motion: reduce) {
@@ -2010,8 +2020,6 @@ section[id], .detail-grid article[id], .product-card[id] { scroll-margin-top: 11
   .page-main h1 { font-size: 34px; }
   .lead { font-size: 16px; }
   .legal-breadcrumb { margin-bottom: 35px; }
-  .detail-grid { grid-template-columns: 1fr; }
-  .detail-grid article { min-height: auto; }
   .page-cta {
     padding: 32px 25px;
     display: block;

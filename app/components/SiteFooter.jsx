@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "../lib/site";
 import { servicePath, services } from "../lib/services";
+import WhatsAppButton from "./WhatsAppButton";
 
 const mapLinks = [
   ["/", "Ana Sayfa"],
@@ -35,7 +36,7 @@ const List = ({ title, links }) => (
 );
 
 export default function SiteFooter() {
-  return (
+  return <>
     <footer className="site-footer">
       <div className="container footer-main">
         <section className="footer-brand">
@@ -52,7 +53,7 @@ export default function SiteFooter() {
               {phone.display}
             </a>
           ))}
-          <a className="footer-phone" href={`mailto:${site.email}`}>{site.email}</a>
+          <a className="footer-phone" href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a>
           <a className="footer-instagram" href={site.instagram} target="_blank" rel="noopener noreferrer">
             Instagram <b>↗</b>
           </a>
@@ -63,9 +64,9 @@ export default function SiteFooter() {
         <section className="footer-cta">
           <h2>Ücretsiz yerinde keşif</h2>
           <p>Adresinizi ve ihtiyacınızı paylaşın, ürün ve uygulama seçeneklerini birlikte değerlendirelim.</p>
-          <a href="/#iletisim">
+          <Link href="/iletisim#iletisim-formu">
             Keşif iste <b>→</b>
-          </a>
+          </Link>
         </section>
       </div>
       <div className="container footer-bottom">
@@ -78,5 +79,6 @@ export default function SiteFooter() {
         </span>
       </div>
     </footer>
-  );
+    <WhatsAppButton />
+  </>;
 }

@@ -5,7 +5,6 @@ import { cache } from "react";
 import Breadcrumb from "../../components/Breadcrumb";
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
-import WhatsAppButton from "../../components/WhatsAppButton";
 import { blogDate, blogDateTime, blogPath, publishedBlogPosts } from "../../lib/blog";
 import { articleBlocks, inlineParts } from "../../lib/blog-content";
 import { readCatalog } from "../../lib/catalog-store";
@@ -144,7 +143,6 @@ export default async function BlogPostPage({ params }) {
         </div>
       </main>
       <SiteFooter />
-      <WhatsAppButton showPhone />
     </>
   );
 }

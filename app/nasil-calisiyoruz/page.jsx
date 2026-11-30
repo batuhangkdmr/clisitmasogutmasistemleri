@@ -3,7 +3,6 @@ import Breadcrumb from "../components/Breadcrumb";
 import ProcessPhotoCarousel from "../components/ProcessPhotoCarousel";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { cloudinaryAssetUrl, mediaUrl } from "../lib/cloudinary-loader";
 import { featuredProjects, projectImage } from "../lib/home-projects";
 import { pageMetadata } from "../lib/seo";
@@ -113,7 +112,6 @@ export default function ProcessPage() {
         </div>
       </main>
       <SiteFooter />
-      <WhatsAppButton showPhone />
     </>
   );
 }

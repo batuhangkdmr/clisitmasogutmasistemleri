@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Breadcrumb from "../components/Breadcrumb";
@@ -6,6 +7,9 @@ import SiteHeader from "../components/SiteHeader";
 import { pageMetadata } from "../lib/seo";
 import { site } from "../lib/site";
 import { servicePath, services } from "../lib/services";
+
+const serviceCardSizes = "(max-width: 700px) calc(100vw - 36px), (max-width: 950px) 46vw, (max-width: 1208px) 23vw, 278px";
+const extraServicesMessage = encodeURIComponent("Merhaba, ek hizmetleriniz hakkında bilgi almak istiyorum.");
 
 const pages = {
   hizmetler: {
@@ -180,12 +184,34 @@ export default async function Page({ params }) {
 
           {page.cards ? (
             <div className="detail-grid">
-              {page.cards.map(({ slug, title, summary }) => (
+              {page.cards.map(({ slug, title, summary, photo, alt, position }) => (
                 <article key={slug} id={slug === "sihhi-tesisat-yangin-tesisati" ? "sihhi-tesisat" : slug}>
-                  <h2><Link href={servicePath(slug)}>{title}</Link></h2>
-                  <p>{summary}</p>
+                  <Link className="service-index-card" href={servicePath(slug)}>
+                    <div className="service-index-card-photo">
+                      <Image src={photo} alt={alt} fill style={{ objectPosition: position }}
+                        sizes={serviceCardSizes} />
+                    </div>
+                    <div className="service-index-card-copy">
+                      <h2>{title}</h2>
+                      <p>{summary}</p>
+                      <span>Hizmeti incele <span aria-hidden="true">→</span></span>
+                    </div>
+                  </Link>
                 </article>
               ))}
+              <article>
+                <a className="service-index-card" href={`https://wa.me/${site.whatsapp}?text=${extraServicesMessage}`}>
+                  <div className="service-index-card-photo">
+                    <Image src="/galeri/firmayeri.jpg" alt="CL Isıtma’nın Tekkeköy’deki mağazasının dış cephesi"
+                      fill sizes={serviceCardSizes} />
+                  </div>
+                  <div className="service-index-card-copy">
+                    <h2>Ek hizmetler için bilgi al</h2>
+                    <p>Listede aradığınız hizmeti göremediyseniz ihtiyacınızı WhatsApp’tan bize anlatın.</p>
+                    <span>WhatsApp’tan yaz <span aria-hidden="true">↗</span></span>
+                  </div>
+                </a>
+              </article>
             </div>
           ) : null}
 

@@ -1,14 +1,15 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import Breadcrumb from "../components/Breadcrumb";
 import ContactForm from "../components/ContactForm";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
-import WhatsAppButton from "../components/WhatsAppButton";
 import { mediaUrl } from "../lib/cloudinary-loader";
+import { readCatalog } from "../lib/catalog-store";
+import { contactPhoneHref, homeContent } from "../lib/home-content";
 import { pageMetadata } from "../lib/seo";
-import { site } from "../lib/site";
 
 const path = "/iletisim";
 const storefront = "/galeri/firmayeri.jpg";
@@ -20,8 +21,10 @@ export const metadata = pageMetadata({
   description: "Samsun Tekkeköy’de CL Isıtma’nın telefon ve adres bilgilerine ulaşın. Ürün bilgisi, fiyat teklifi, montaj ya da ücretsiz keşif için talebinizi iletin.",
 });
 
-export default function ContactPage() {
-  const phone = site.phones[0];
+export default async function ContactPage() {
+  await connection();
+  const { contact } = homeContent(await readCatalog());
+  const phoneHref = contactPhoneHref(contact.phone);
 
   return (
     <>
@@ -37,7 +40,7 @@ export default function ContactPage() {
                 <p>Klima, kombi ve ısı pompası seçeneklerini sorun veya montaj, petek temizliği ve ücretsiz keşif için talebinizi iletin.</p>
                 <div className="corporate-actions">
                   <a className="button primary" href="#iletisim-formu">Talebinizi iletin <span aria-hidden="true">→</span></a>
-                  <a className="corporate-phone" href={`tel:${phone.tel}`}>{phone.display}</a>
+                  <a className="corporate-phone" href={phoneHref}>{contact.phone}</a>
                 </div>
               </div>
               {mediaUrl(storefront) !== storefront && (
@@ -63,9 +66,9 @@ export default function ContactPage() {
           <aside className="contact-page-details" aria-labelledby="contact-details-title">
             <h2 id="contact-details-title">İletişim bilgilerimiz</h2>
             <address className="home-contact-info">
-              <div><span>Telefon</span><a href={`tel:${phone.tel}`}>{phone.display}</a></div>
-              <div><span>E-posta</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
-              <div><span>Adres</span><strong>{site.address.full}</strong></div>
+              <div><span>Telefon</span><a href={phoneHref}>{contact.phone}</a></div>
+              <div><span>E-posta</span><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
+              <div><span>Adres</span><strong>{contact.address}</strong></div>
             </address>
             <nav className="contact-page-links" aria-label="İlgili sayfalar">
               <Link className="home-text-link" href="/urunler">Ürünleri inceleyin <span aria-hidden="true">→</span></Link>
@@ -75,7 +78,6 @@ export default function ContactPage() {
         </div>
       </main>
       <SiteFooter />
-      <WhatsAppButton />
     </>
   );
 }
