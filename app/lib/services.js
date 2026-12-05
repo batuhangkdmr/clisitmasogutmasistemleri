@@ -25,9 +25,11 @@ export const services = [
     ],
   },
   {
-    slug: "dogalgaz-kombi", title: "Doğalgaz ve kombi", seoTitle: "Samsun Doğalgaz Tesisatı ve Kombi Satışı",
+    slug: "dogalgaz-kombi", title: "Doğalgaz ve kombi",
+    heading: "Samsun’da kombi satışı ve montajı",
+    seoTitle: "Samsun Kombi Satışı, Montajı ve Doğalgaz Tesisatı",
     navHint: "Kombi satışı ve doğalgaz tesisatı",
-    summary: "Doğalgaz tesisatı, kombi satışı ve montajı için yerinde keşif yapıyoruz.",
+    summary: "Tekkeköy’de yeni kombi alımı, kombi değişimi ve doğalgaz tesisatı için ücretsiz yerinde keşif yapıyoruz.",
     description: "Samsun Tekkeköy’de doğalgaz tesisatı, kombi satışı ve montaj seçenekleri. Yeni tesisat veya kombi değişimi için ücretsiz keşif isteyin.",
     photo: projectImage("WhatsApp Image 2026-11-25 at 19.23.00 (2).jpeg"), alt: "Duvarda monte edilmiş kombi ve tesisat bağlantıları", position: "center 48%",
     companionPhoto: "/assets/hero-kombi-desktop.webp",
@@ -35,7 +37,7 @@ export const services = [
     photoPairRatios: [9 / 16, 3 / 2],
     scope: "Yeni tesisat ve kombi değişimi taleplerinde mevcut bağlantıları, cihaz konumunu ve sıcak su ihtiyacını değerlendiriyoruz. Uygulanacak işin kapsamı binanın koşullarına ve doğalgaz dağıtım sürecine göre netleşir.",
     visit: "İlk doğalgaz bağlantısı mı yoksa cihaz değişimi mi istediğinizi belirtin. Kombi değişiminde mevcut cihazın modeli ve varsa tesisat fotoğrafı, seçenekleri önceden konuşmamıza yardımcı olur.",
-    links: [["Kombi modellerine göz at", "/urunler?q=kombi"], ["Doğalgaz ürünlerini incele", "/urunler?q=dogalgaz"]],
+    links: [["Yoğuşmalı kombi modellerini incele", "/urunler?kategori=kombiler"], ["Doğalgaz ürünlerini incele", "/urunler?q=dogalgaz"]],
     faqs: [
       ["Kombi seçerken hangi bilgiler önemli?", "Isıtılacak alan, petekler, yalıtım ve aynı anda sıcak su kullanımı değerlendirilir."],
       ["Eski kombiyi değiştirmek için keşif gerekir mi?", "Yeni cihazın bağlantı, baca ve yoğuşma gideri koşullarını yerinde incelemek doğru kapsamı belirlemeye yardımcı olur."],

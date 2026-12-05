@@ -1,8 +1,9 @@
 import { imageMaxMb } from "./app/lib/catalog-image-policy.mjs";
+import { galleryVideoMaxMb } from "./app/lib/gallery-video-policy.mjs";
 
 const nextConfig = {
   experimental: {
-    serverActions: { bodySizeLimit: `${imageMaxMb + 1}mb` },
+    serverActions: { bodySizeLimit: `${Math.max(imageMaxMb, galleryVideoMaxMb) + 1}mb` },
   },
   turbopack: {
     root: process.cwd(),

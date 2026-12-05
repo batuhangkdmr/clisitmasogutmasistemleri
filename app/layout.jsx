@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { site } from "./lib/site";
+import { readSitePhones } from "./lib/site-phones";
 import { mediaUrl } from "./lib/cloudinary-loader";
 import "../style.css";
 
@@ -36,7 +37,8 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const phones = await readSitePhones();
   const business = {
     "@context": "https://schema.org",
     "@type": "HVACBusiness",
@@ -45,12 +47,13 @@ export default function RootLayout({ children }) {
     url: site.url,
     email: site.email,
     image: ["/assets/cl-logo.png", "/assets/cl-hero.webp"].map((src) => new URL(mediaUrl(src), site.url).href),
-    telephone: site.phones[0].tel,
+    telephone: phones.map(({ tel }) => tel),
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.line,
       addressLocality: site.address.district,
       addressRegion: site.address.city,
+      postalCode: site.address.postalCode,
       addressCountry: "TR",
     },
     areaServed: { "@type": "AdministrativeArea", name: "Samsun" },

@@ -1,3 +1,4 @@
+import PhoneLinks from "../components/PhoneLinks";
 import Image from "next/image";
 import Link from "next/link";
 import Breadcrumb from "../components/Breadcrumb";
@@ -39,7 +40,6 @@ const questions = [
 ];
 
 export default function CorporatePage() {
-  const phone = site.phones[0];
 
   return (
     <>
@@ -54,9 +54,9 @@ export default function CorporatePage() {
                 <h1>CL Isıtma Sistemleri ve Tesisat</h1>
                 <p className="corporate-hero-lead">20 yıllık ustalık tecrübemizle ev ve iş yerleri için ısıtma, soğutma ve tesisat çözümleri sunuyoruz.</p>
                 <p>Klima, kombi ve ısı pompası seçeneklerini bütçenize ve kullanım alanınıza göre değerlendirmek için bize ulaşabilirsiniz.</p>
-                <div className="corporate-actions">
+                <div className="corporate-actions corporate-hero-actions">
                   <Link className="button primary" href="/#iletisim">Ücretsiz keşif iste <span aria-hidden="true">→</span></Link>
-                  <a className="corporate-phone" href={`tel:${phone.tel}`}>{phone.display}</a>
+                  <PhoneLinks compact />
                 </div>
               </div>
               <figure className="corporate-storefront">
@@ -109,7 +109,7 @@ export default function CorporatePage() {
             <address>{site.address.full}</address>
           </div>
           <div className="corporate-actions">
-            <a className="button light" href={`tel:${phone.tel}`}>Bizi arayın</a>
+            <PhoneLinks className="button light" />
             <Link className="corporate-visit-link" href="/#iletisim">Talebinizi iletin <span aria-hidden="true">→</span></Link>
           </div>
         </section>

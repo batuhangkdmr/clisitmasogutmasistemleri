@@ -52,3 +52,8 @@ export const featuredProjects = [
 export function projectImage(file) {
   return `/galeri/${encodeURIComponent(file)}`;
 }
+
+export const processProjectPhotos = [2, 1, 4, 0, 3].map((index) => {
+  const [file, alt] = featuredProjects[index];
+  return { src: projectImage(file), alt };
+});

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import WhatsAppButton from "./components/WhatsAppButton";
-import { site } from "./lib/site";
+import PhoneLinks from "./components/PhoneLinks";
 
 export default function NotFound() {
   return (
@@ -14,9 +14,7 @@ export default function NotFound() {
           <Link className="button primary" href="/">
             Ana sayfa <span>→</span>
           </Link>
-          <a className="phone-link" href={`tel:${site.phones[0].tel}`}>
-            {site.phones[0].display}
-          </a>
+          <PhoneLinks className="phone-link" />
         </div>
       </section>
       <WhatsAppButton />

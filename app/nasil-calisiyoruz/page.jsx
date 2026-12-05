@@ -1,20 +1,18 @@
+import PhoneLinks from "../components/PhoneLinks";
 import Link from "next/link";
 import Breadcrumb from "../components/Breadcrumb";
 import ProcessPhotoCarousel from "../components/ProcessPhotoCarousel";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { cloudinaryAssetUrl, mediaUrl } from "../lib/cloudinary-loader";
-import { featuredProjects, projectImage } from "../lib/home-projects";
+import { processProjectPhotos } from "../lib/home-projects";
 import { pageMetadata } from "../lib/seo";
 import { servicePath, services } from "../lib/services";
 import { site } from "../lib/site";
 
 const path = "/nasil-calisiyoruz";
 const formHref = "/iletisim#iletisim-formu";
-const photos = [2, 1, 4, 0, 3].map((index) => {
-  const [file, alt] = featuredProjects[index];
-  return { src: projectImage(file), alt };
-}).filter(({ src }) => cloudinaryAssetUrl(src));
+const photos = processProjectPhotos.filter(({ src }) => cloudinaryAssetUrl(src));
 const cover = photos[0];
 
 export const metadata = pageMetadata({
@@ -51,7 +49,6 @@ const faqs = [
 ];
 
 export default function ProcessPage() {
-  const phone = site.phones[0];
 
   return (
     <>
@@ -66,7 +63,7 @@ export default function ProcessPage() {
               <p>Isıtma, soğutma veya tesisat ihtiyacınızı dinliyoruz. Uygun sistemi, teklifin kapsamını ve uygulama gününü birlikte netleştiriyoruz.</p>
               <div className="service-actions">
                 <Link href={formHref} className="button light">Ücretsiz keşif iste <span aria-hidden="true">→</span></Link>
-                <a href={`tel:${phone.tel}`} className="home-text-link">{phone.display}</a>
+                <PhoneLinks className="home-text-link" />
               </div>
             </div>
             {photos.length > 0 && <ProcessPhotoCarousel photos={photos} />}

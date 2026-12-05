@@ -1,3 +1,4 @@
+import PhoneLinks from "../../components/PhoneLinks";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,14 +37,13 @@ export default async function ServicePage({ params }) {
   const service = await getService(params);
   const path = servicePath(service.slug);
   const url = new URL(path, site.url).href;
-  const phone = site.phones[0];
   const photo = cloudinaryAssetUrl(service.photo);
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "@id": `${url}#hizmet`,
     url,
-    name: service.title,
+    name: service.heading ?? service.title,
     description: service.description,
     provider: { "@id": `${site.url}/#isletme` },
     areaServed: [
@@ -61,13 +61,13 @@ export default async function ServicePage({ params }) {
           <section className="service-hero">
             <div className="service-hero-copy">
               <p className="home-kicker">{site.address.city} / {site.address.district}</p>
-              <h1>{service.title}</h1>
+              <h1>{service.heading ?? service.title}</h1>
               <p>{service.summary}</p>
               <div className="service-actions">
                 <Link href="/iletisim#iletisim-formu" className="button primary">
                   Ücretsiz keşif iste <span aria-hidden="true">→</span>
                 </Link>
-                <a href={`tel:${phone.tel}`} className="home-text-link">{phone.display}</a>
+                <PhoneLinks className="home-text-link" />
               </div>
             </div>
             {photo && (

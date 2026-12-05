@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { imageAccept, imageFileError, imageMaxMb } from "../lib/catalog-image-policy.mjs";
-import { saveProduct, uploadProductImage } from "./actions";
+import { discardProductImage, saveProduct, uploadProductImage } from "./actions";
 import EditorForm from "./EditorForm";
 
 function LocalPreview({ file }) {
@@ -20,6 +20,7 @@ export default function ProductEditorForm({ images, children }) {
   const [entries, setEntries] = useState(() => images.map((image) => ({ key: image.id, image })));
   const [selectionError, setSelectionError] = useState("");
   const [progress, setProgress] = useState("");
+  const [removing, setRemoving] = useState(false);
   const receipts = useRef(new Map());
   const nextKey = useRef(0);
 
@@ -48,6 +49,7 @@ export default function ProductEditorForm({ images, children }) {
   }
 
   async function submitChanges(data) {
+    if (removing) return { error: "Görsel kaldırma işlemi tamamlandığında tekrar kaydedin." };
     const ordered = [];
     try {
       for (const [index, entry] of entries.entries()) {
@@ -82,11 +84,27 @@ export default function ProductEditorForm({ images, children }) {
     setSelectionError("");
   }
 
+  async function removeImage(key) {
+    const receipt = receipts.current.get(key);
+    if (receipt) {
+      setRemoving(true);
+      setSelectionError("");
+      const result = await discardProductImage(receipt).catch(() => ({ error: "Görsel kaldırılamadı. Tekrar deneyin." }));
+      setRemoving(false);
+      if (result.error) {
+        setSelectionError(result.error);
+        return;
+      }
+      receipts.current.delete(key);
+    }
+    setEntries((current) => current.filter((entry) => entry.key !== key));
+  }
+
   return (
     <EditorForm id="admin-product-editor" submitChanges={submitChanges} onSaved={clearGallery}>
       {(pending) => <>
         {children}
-        <fieldset className="admin-gallery" disabled={pending}>
+        <fieldset className="admin-gallery" disabled={pending || removing}>
           <legend>Ürün görselleri</legend>
           <p className="store-muted" id="admin-gallery-help">
             Listenin ilk görseli ürün kartında kapak olarak görünür. JPG, PNG veya WebP, dosya başına en fazla {imageMaxMb} MB.
@@ -108,10 +126,7 @@ export default function ProductEditorForm({ images, children }) {
                     <button type="button" className="admin-secondary" disabled={index === entries.length - 1}
                       aria-label={`${index + 1}. görseli aşağı taşı`} onClick={() => moveImage(index, index + 1)}>↓</button>
                     {index > 0 && <button type="button" className="admin-secondary" onClick={() => moveImage(index, 0)}>Kapak yap</button>}
-                    <button type="button" className="admin-danger" aria-label={`${index + 1}. görseli kaldır`} onClick={() => {
-                      receipts.current.delete(key);
-                      setEntries((current) => current.filter((entry) => entry.key !== key));
-                    }}>Kaldır</button>
+                    <button type="button" className="admin-danger" aria-label={`${index + 1}. görseli kaldır`} onClick={() => removeImage(key)}>Kaldır</button>
                   </div>
                 </div>
               </li>

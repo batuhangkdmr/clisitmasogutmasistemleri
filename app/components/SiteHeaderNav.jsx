@@ -25,7 +25,7 @@ const corpActivePaths = [
   "/cerez-politikasi",
 ];
 
-export default function SiteHeaderNav({ serviceItems }) {
+export default function SiteHeaderNav({ serviceItems, phones }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -189,10 +189,10 @@ export default function SiteHeaderNav({ serviceItems }) {
       <div className="topbar">
         <div className="container topbar-inner">
           <div className="topbar-details">
-            {site.phones.map((phone) => (
+            {phones.map((phone) => (
               <a key={phone.tel} href={`tel:${phone.tel}`} className="topbar-phone">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5 16.5 16.5 0 0 0 19.5 21a1.5 1.5 0 0 0 1.5-1.5V17l-5-2-1.5 2a12 12 0 0 1-7.5-7.5L9 8 7 3Z" /></svg>
-                <span><span className="topbar-label">Telefon:</span> {phone.display}</span>
+                <span><span className="topbar-label">{phone.label}</span> {phone.display}</span>
               </a>
             ))}
             <a href={`mailto:${site.infoEmail}`} className="topbar-email">
@@ -286,11 +286,14 @@ export default function SiteHeaderNav({ serviceItems }) {
                 {site.address.district} · {site.address.city}
               </span>
               <p>{site.address.full}</p>
-              {site.phones.map((phone) => (
-                <a key={phone.tel} href={`tel:${phone.tel}`}>
-                  {phone.display}
-                </a>
-              ))}
+              <div className="compact-phone-links">
+                {phones.map((phone) => (
+                  <a key={phone.tel} href={`tel:${phone.tel}`}>
+                    <span>{phone.label}</span>
+                    <strong>{phone.display}</strong>
+                  </a>
+                ))}
+              </div>
             </div>
             <a className="bcy-nav" href="https://bariscanyonel.com" target="_blank" rel="noopener noreferrer">
               Media: <strong>BCY DİJİTAL</strong> ↗
