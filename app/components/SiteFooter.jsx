@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "../lib/site";
 import { servicePath, services } from "../lib/services";
 import WhatsAppButton from "./WhatsAppButton";
+import PhoneLinks from "./PhoneLinks";
 
 const mapLinks = [
   ["/", "Ana Sayfa"],
@@ -48,11 +49,7 @@ export default function SiteFooter() {
             Samsun / Tekkeköy’de iklimlendirme, ısıtma ve tesisat. Ücretsiz keşif, ürün satışı, montaj ve petek temizliği.
           </p>
           <p className="footer-address">{site.address.full}</p>
-          {site.phones.map((phone) => (
-            <a className="footer-phone" key={phone.tel} href={`tel:${phone.tel}`}>
-              {phone.display}
-            </a>
-          ))}
+          <PhoneLinks className="footer-phone" />
           <a className="footer-phone" href={`mailto:${site.infoEmail}`}>{site.infoEmail}</a>
           <a className="footer-instagram" href={site.instagram} target="_blank" rel="noopener noreferrer">
             Instagram <b>↗</b>

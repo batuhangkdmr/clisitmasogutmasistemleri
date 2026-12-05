@@ -34,6 +34,27 @@
     "digest": "d95b4d6d53e0ce66a24d72b63082be3eef414cb71ed289b516d8f502e454d4e0",
     "account": "jppwd0ec"
   },
+  "/assets/galeri-ekip-calismalari-kapak.png": {
+    "id": "cl-isitma/site/galeri-ekip-calismalari-kapak-0c4aec555684f1f9",
+    "version": 1796420191,
+    "width": 1672,
+    "digest": "0c4aec555684f1f93db19dcd7fcd2e226ff366fbe4835bfc4043bb9debcc5b7a",
+    "account": "jppwd0ec"
+  },
+  "/assets/galeri-iscilikler-kapak.png": {
+    "id": "cl-isitma/site/galeri-iscilikler-kapak-668fa9d12d1b85c8",
+    "version": 1796420413,
+    "width": 1672,
+    "digest": "668fa9d12d1b85c81d592f2f5e44f1c672d4b8253f1bde78719ffe6fd61a20db",
+    "account": "jppwd0ec"
+  },
+  "/assets/galeri-sahadan-videolar-kapak.png": {
+    "id": "cl-isitma/site/galeri-sahadan-videolar-kapak-392d25b8f7b60fb5",
+    "version": 1796421006,
+    "width": 1672,
+    "digest": "392d25b8f7b60fb59e1d834ecfa809c29650b67171d78a283aa1c608439ac2f9",
+    "account": "jppwd0ec"
+  },
   "/assets/hero-gunes-enerjisi-hd.webp": {
     "id": "cl-isitma/site/hero-gunes-enerjisi-hd-79b7e6cff15a5902",
     "version": 1795734686,
@@ -1166,6 +1187,1203 @@
     "version": 1795734719,
     "width": 256,
     "digest": "40e53eefc84a74ed9244f008084caba0d2ff9f07722f656cd988999336ae5940",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/%C3%A7etik%20kazan/IMG-20260810-WA0438.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0438-3d6f1a0473e5b1f3",
+    "version": 1796415484,
+    "width": 3024,
+    "digest": "3d6f1a0473e5b1f3e4601154f845df4bdde1334a676e7431aa556cad581d33e2",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/%C3%A7etik%20kazan/IMG-20260810-WA0484.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0484-7ced326f4c464b7b",
+    "version": 1796415483,
+    "width": 1125,
+    "digest": "7ced326f4c464b7ba6fe82375216e00d1367838733047c2a1cae17c60b911f25",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/%C3%A7etik%20kazan/IMG-20260810-WA0530.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0530-172b0d17d5a6ac4d",
+    "version": 1796415485,
+    "width": 1536,
+    "digest": "172b0d17d5a6ac4df9c2bf99540e5e883839e698cfda00c8af3486679af7bda7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/%C3%A7etik%20kazan/IMG-20260810-WA0654.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0654-bd23333e9e2b68f6",
+    "version": 1796415486,
+    "width": 1200,
+    "digest": "bd23333e9e2b68f68a20bdf4cc2355ce5409a67e7e4590d437c56eec9b979fa4",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/%C3%BC%C3%BCmak%20kaazan/%C3%BCnmak%20kazan.jpg": {
+    "id": "cl-isitma/site/unmak-kazan-57bc8607b5ca78c3",
+    "version": 1796415487,
+    "width": 1080,
+    "digest": "57bc8607b5ca78c3345c5702b78ee2e29b97a7a3246bfa98fa44c83978aa1855",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/%C3%BC%C3%BCmak%20kaazan/%C3%BCnmak%20kazan%20(2).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-2-e818c550ab724800",
+    "version": 1796415487,
+    "width": 1080,
+    "digest": "e818c550ab724800461e6d4523be7164e89fd2802577c574f9b26d6cb9acd679",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/41fa3bf4-46d5-4e87-9eda-fb87692774e1.jpg": {
+    "id": "cl-isitma/site/41fa3bf4-46d5-4e87-9eda-fb87692774e1-e283cef54f0b3eea",
+    "version": 1796415347,
+    "width": 1200,
+    "digest": "e283cef54f0b3eea8ef4dc52334444929401fea362f99d08ab90f7ad410ab64a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/664f3b28-7351-4d80-ad0e-b5fa3432bf85%20(1).jpg": {
+    "id": "cl-isitma/site/664f3b28-7351-4d80-ad0e-b5fa3432bf85-1-b144d71cbdc0ecca",
+    "version": 1796415349,
+    "width": 1200,
+    "digest": "b144d71cbdc0eccabd1a2b4755f4bbef0bef1156dd87e38d5f02be713a648ca6",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/brocche%20%C4%B1s%C4%B1%20pompas%C4%B1/broche%20%C4%B1s%C4%B1%20pompas%C4%B1.jpg": {
+    "id": "cl-isitma/site/broche-s-pompas-e283cef54f0b3eea",
+    "version": 1796415348,
+    "width": 1200,
+    "digest": "e283cef54f0b3eea8ef4dc52334444929401fea362f99d08ab90f7ad410ab64a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/brocche%20%C4%B1s%C4%B1%20pompas%C4%B1/broche%20%C4%B1s%C4%B1%20pompas%C4%B1%20(2).jpg": {
+    "id": "cl-isitma/site/broche-s-pompas-2-b144d71cbdc0ecca",
+    "version": 1796415347,
+    "width": 1200,
+    "digest": "b144d71cbdc0eccabd1a2b4755f4bbef0bef1156dd87e38d5f02be713a648ca6",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/demird%C3%B6k%C3%BCm/demird%C3%B6k%C3%BCm%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite.jpg": {
+    "id": "cl-isitma/site/demirdokum-s-pompas-d-s-unite-9e90dbe978bb9132",
+    "version": 1796415350,
+    "width": 1200,
+    "digest": "9e90dbe978bb913289c69b68c0f80c29f6632d1b8ec58b1c74ef591c04aa4ba7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/demird%C3%B6k%C3%BCm/demird%C3%B6k%C3%BCm%20split%20%C4%B1s%C4%B1%20pompas%C4%B1%20i%C3%A7erideki%20sistem.jpg": {
+    "id": "cl-isitma/site/demirdokum-split-s-pompas-icerideki-sistem-5dede875c04d352c",
+    "version": 1796415350,
+    "width": 1200,
+    "digest": "5dede875c04d352cb7a47051181e58544583f98617548941f4b860e5b4b93844",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/demird%C3%B6k%C3%BCm/demird%C3%B6k%C3%BCm%20split%20%C4%B1s%C4%B1%20pompas%C4%B1%20i%C3%A7erideki%20sistem%20(2).jpg": {
+    "id": "cl-isitma/site/demirdokum-split-s-pompas-icerideki-sistem-2-5cb394a588f7726a",
+    "version": 1796415349,
+    "width": 1200,
+    "digest": "5cb394a588f7726a730c47c9a181a152feb43121f5fd02197e1b017ae787acd8",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/F%C4%B0NECO%20ISI/fineco%20%C4%B1s%C4%B1%20pompas%C4%B1.jpg": {
+    "id": "cl-isitma/site/fineco-s-pompas-323b5bb9a9cf725a",
+    "version": 1796415375,
+    "width": 3840,
+    "digest": "323b5bb9a9cf725ab3bff18eb06b4bf10cf153dcff7fd8ad1a1041744662b686",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/IMG-20260810-WA0605.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0605-78dc90099e5d527b",
+    "version": 1796415368,
+    "width": 3840,
+    "digest": "78dc90099e5d527bd3c99771b2d533a783ba76325f90c50a15d6a33e2eef015c",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan.jpg": {
+    "id": "cl-isitma/site/cetik-kazan-43293c2afc9ab215",
+    "version": 1796415372,
+    "width": 1200,
+    "digest": "43293c2afc9ab215e9dab7ba7e06aee623849f98512bbedb4af46f8edbab1e73",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(10).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-10-285971be167d4d38",
+    "version": 1796415358,
+    "width": 1536,
+    "digest": "285971be167d4d381362de81a3ca454412ebdc8415fbbc8f03c23f161022761e",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(11).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-11-1c85470ccf5e8440",
+    "version": 1796415360,
+    "width": 1080,
+    "digest": "1c85470ccf5e8440a2dbe840e5502956ed564620f4c3b31449f16dc771b4f2bd",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(12).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-12-4dba5a3d31058ca3",
+    "version": 1796415361,
+    "width": 922,
+    "digest": "4dba5a3d31058ca3fa61dc56490d8d5e18e381b1e6708549606357b054725103",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(13).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-13-fa901f349c2ef07e",
+    "version": 1796415362,
+    "width": 1197,
+    "digest": "fa901f349c2ef07e3608c3396ce5bad2a55f2853f9b0d75e56adc954e76f3aca",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(14).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-14-d898dde7ae125d6e",
+    "version": 1796415362,
+    "width": 1197,
+    "digest": "d898dde7ae125d6e94186c9a62ee997db93f2d31efe0204f0c6acefb98ce2fd7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(15).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-15-7b2755eafa3b751b",
+    "version": 1796415363,
+    "width": 922,
+    "digest": "7b2755eafa3b751b624c3e590f139006d24abd2f7f399e52e4ecd7f0d2444525",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(2).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-2-172b0d17d5a6ac4d",
+    "version": 1796415367,
+    "width": 1536,
+    "digest": "172b0d17d5a6ac4df9c2bf99540e5e883839e698cfda00c8af3486679af7bda7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(3).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-3-db13ea8b074143f2",
+    "version": 1796415365,
+    "width": 1080,
+    "digest": "db13ea8b074143f200352add3ea5be007902003db3a64f6e7733bf60e42f8a96",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(4).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-4-0bae22dd125e9334",
+    "version": 1796415367,
+    "width": 1536,
+    "digest": "0bae22dd125e9334114a16819255c589c441ab7da6d45b059fdbb9f2a9e3ebed",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(5).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-5-c22dd39cf945d8ab",
+    "version": 1796415374,
+    "width": 3024,
+    "digest": "c22dd39cf945d8ab1aae721e18e3b97873b0b1f03b12e4da1fa685d357268d9f",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(6).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-6-451966687efe7092",
+    "version": 1796415369,
+    "width": 1536,
+    "digest": "451966687efe7092d2106c365aff56daa111a7ba922e8df591024e137451846c",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(7).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-7-ab5f7fa5eb927141",
+    "version": 1796415370,
+    "width": 1197,
+    "digest": "ab5f7fa5eb927141372b30d3142a032b1dd5983268e4d955b828e69447474a75",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(8).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-8-7896b99c7eae5bdb",
+    "version": 1796415370,
+    "width": 1197,
+    "digest": "7896b99c7eae5bdb969c7e0d9c5062e56c4788693888002d358e73307484c043",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%A7etik%20kazan%20(9).jpg": {
+    "id": "cl-isitma/site/cetik-kazan-9-bd23333e9e2b68f6",
+    "version": 1796415372,
+    "width": 1200,
+    "digest": "bd23333e9e2b68f68a20bdf4cc2355ce5409a67e7e4590d437c56eec9b979fa4",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan.jpg": {
+    "id": "cl-isitma/site/unmak-kazan-741496eac911975a",
+    "version": 1796415379,
+    "width": 1197,
+    "digest": "741496eac911975a8c62a75ee45eebe7f41137da7d06177302fcbb9f3f896470",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(10).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-10-e6a5600454b066c9",
+    "version": 1796415373,
+    "width": 1197,
+    "digest": "e6a5600454b066c9ba497743fdf58ef521451885d01e1cd0bd987f6ca2491381",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(11).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-11-5504f94ed5f8c872",
+    "version": 1796415374,
+    "width": 1168,
+    "digest": "5504f94ed5f8c872c3db58ac7a87ac02069fead7d777838362bcdb2c0e68cb54",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(2).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-2-247ca97ed4c67970",
+    "version": 1796415375,
+    "width": 1197,
+    "digest": "247ca97ed4c67970e37deef5e52a41c0d1eeacd674b8eaa4a91f48eebb9ac6be",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(3).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-3-c459e544a1db9fcf",
+    "version": 1796415375,
+    "width": 1197,
+    "digest": "c459e544a1db9fcfc69cf073c76c4b910879eac345142f58e3b351ce47afe8e0",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(4).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-4-b9cd4ebaaf281657",
+    "version": 1796415377,
+    "width": 1080,
+    "digest": "b9cd4ebaaf28165771f085e1a3c4ecb10370c7dd1305b5be76a732a81d51930e",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(5).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-5-48f383754a1077cd",
+    "version": 1796415377,
+    "width": 922,
+    "digest": "48f383754a1077cd6aa3065cfc8638cbb5d1d9cc886c7a0cd765c072a1fa04cc",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(6).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-6-e5e23a9fa7d6d819",
+    "version": 1796415377,
+    "width": 945,
+    "digest": "e5e23a9fa7d6d819fc620d219b441ff933048a9955910016c517e11fb4ac34f3",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(7).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-7-8174ca0b1a12a378",
+    "version": 1796415377,
+    "width": 1197,
+    "digest": "8174ca0b1a12a37814ad32436f1c20c229d8f8cf7de0149a321d46bf92d5d60a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(8).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-8-da12a8f9bfad1aa7",
+    "version": 1796415378,
+    "width": 1197,
+    "digest": "da12a8f9bfad1aa7aad77bbfe199306c4135000b753b29ebbbaa8204179069f8",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/%C3%BCnmak%20kazan%20(9).jpg": {
+    "id": "cl-isitma/site/unmak-kazan-9-e8b120a79f955b98",
+    "version": 1796415379,
+    "width": 1197,
+    "digest": "e8b120a79f955b9882c2e03afe7e106ac7e3bf9d1c5b2bfb7f10f42a494e45cb",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/0.jpeg": {
+    "id": "cl-isitma/site/0-a550d35ae7a9d17f",
+    "version": 1796415351,
+    "width": 1125,
+    "digest": "a550d35ae7a9d17f785b75fb3722f2bf44d6a4c26d84e70913944a09c8201f8a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/ify%C4%B1l%20pelletli%20kazan.jpg": {
+    "id": "cl-isitma/site/ify-l-pelletli-kazan-3e940511c6822d99",
+    "version": 1796415352,
+    "width": 1125,
+    "digest": "3e940511c6822d99eb125ae16db1ac66756e1c7adda33accc5f381a6c9b532f7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/kalorifer%20sistemi%20havuz%20sistemi%20kazan%20dairesi.jpeg": {
+    "id": "cl-isitma/site/kalorifer-sistemi-havuz-sistemi-kazan-dairesi-62f7692a9317194d",
+    "version": 1796415354,
+    "width": 1200,
+    "digest": "62f7692a9317194d6d49c2f6af3210650ff4d5c51980ee68dcf6427f7d2ce254",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/kat%20yak%C4%B1tl%C4%B1%20kazan%20bacas%C4%B1.jpeg": {
+    "id": "cl-isitma/site/kat-yak-tl-kazan-bacas-ffb14c85bf2cf6a7",
+    "version": 1796415353,
+    "width": 1200,
+    "digest": "ffb14c85bf2cf6a74c5e639a7764119a5b0c6472e84bd05498e2ac2b06149dc9",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/pellet%20kazan.jpg": {
+    "id": "cl-isitma/site/pellet-kazan-1c4ac86d87b3030f",
+    "version": 1796415358,
+    "width": 922,
+    "digest": "1c4ac86d87b3030f1e8f7a3eb1e1990c5493a88680b2219834af4b6b17cc2eca",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/pellet%20kazan%20(2).jpg": {
+    "id": "cl-isitma/site/pellet-kazan-2-7ae0e5db1c95cd98",
+    "version": 1796415355,
+    "width": 1500,
+    "digest": "7ae0e5db1c95cd9892ffa7c620424ac1babee15bab2272538752cf0bcdcdf705",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/pellet%20kazan%20(3).jpg": {
+    "id": "cl-isitma/site/pellet-kazan-3-1efb0027a63055fb",
+    "version": 1796415356,
+    "width": 1080,
+    "digest": "1efb0027a63055fbe24419855ec962b8412241aa5cd3eaee34d29a2e059d5363",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kazan/pellet%20kazan%20(4).jpg": {
+    "id": "cl-isitma/site/pellet-kazan-4-a9fea97e3b2143d3",
+    "version": 1796415356,
+    "width": 922,
+    "digest": "a9fea97e3b2143d3eadc0fe1b59d149248ac2b5aebde538fb77e3a12c0840806",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0011.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0011-16cec333c3c956e7",
+    "version": 1796415385,
+    "width": 3840,
+    "digest": "16cec333c3c956e7735563745fb762b1ec23d451898029865e98919784f6d53d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0012.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0012-019ec021a37d937b",
+    "version": 1796415389,
+    "width": 3840,
+    "digest": "019ec021a37d937b6213ac877d7d3b170587eca8d632422f4f96279d45074c9b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0057.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0057-e8730bdead05750e",
+    "version": 1796415384,
+    "width": 3840,
+    "digest": "e8730bdead05750e57116ace8fb757f34ff3d6565affd469a18d2f3adccb1a96",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0060.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0060-9eeab835a43fe067",
+    "version": 1796415380,
+    "width": 1125,
+    "digest": "9eeab835a43fe06723398793441bc0096a4ced8a1b7a3dbb6919b61c4798f2a5",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0061.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0061-47b9170ea26bfc10",
+    "version": 1796415388,
+    "width": 3024,
+    "digest": "47b9170ea26bfc10385ca96438038cd0cf68eb992dccc4dbde7a28927dade7d1",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0066.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0066-69b463c88071a4bf",
+    "version": 1796415386,
+    "width": 1125,
+    "digest": "69b463c88071a4bfae9a75096c20c6124ac422b073edffddb407051714bbc4ee",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0069.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0069-d3d62cb2da5b6ada",
+    "version": 1796415386,
+    "width": 1125,
+    "digest": "d3d62cb2da5b6ada6fadf1461ea42ee7d019c377e23ed65ae7ff5c2f331f9fb2",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0073.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0073-00c488fa3ba1cc0b",
+    "version": 1796415388,
+    "width": 1125,
+    "digest": "00c488fa3ba1cc0b62903b3676f27234aeaae4471c660a6f9c04448d4640b0c5",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0075.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0075-37225f9c9d6cf18b",
+    "version": 1796415388,
+    "width": 1125,
+    "digest": "37225f9c9d6cf18bb3a889ef3f34d9776a71409ad6c8bb511f6575ef2a9d39f6",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0130.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0130-1a4852a49bfc2481",
+    "version": 1796415390,
+    "width": 1536,
+    "digest": "1a4852a49bfc248196f9a0458540b58038e6b8263478071d1733574ee6ce36e5",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/kombi/IMG-20260810-WA0135.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0135-0ec9e817c9a7f4a7",
+    "version": 1796415390,
+    "width": 1536,
+    "digest": "0ec9e817c9a7f4a709b16c9a0804d74f9439f37143dce8510ebe918fd434dbcf",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1.jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-08c46c61ac1a18d2",
+    "version": 1796415457,
+    "width": 3840,
+    "digest": "08c46c61ac1a18d20f29324ed4b9d3fc6f173412e25dcaa19cdf2294e3b559eb",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(10).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-10-9bdde16c8956e543",
+    "version": 1796415419,
+    "width": 1152,
+    "digest": "9bdde16c8956e543c8b1f04befe7fd0ad70837705d792be890ca023bacf737c4",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(11).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-11-d044318c642df2b9",
+    "version": 1796415419,
+    "width": 1152,
+    "digest": "d044318c642df2b9bfcdbd7ab5d23ab6a16cbf7a048dd12832ec59822bd73ab2",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(12).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-12-30bccd73e61479d9",
+    "version": 1796415419,
+    "width": 1200,
+    "digest": "30bccd73e61479d9647199193929a5f492ddefc2786ab0b82b8ce3e4dddf015b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(13).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-13-355148e815a6e589",
+    "version": 1796415420,
+    "width": 1200,
+    "digest": "355148e815a6e589b58f62c62b44145d2e92ba5d3c470a05de179d9e0f3056e7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(14).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-14-21b38631e455f8b8",
+    "version": 1796415422,
+    "width": 1200,
+    "digest": "21b38631e455f8b8d54f28fd24bfa1c7f8e5d0436aaaccc9bf04e494f8b72870",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(15).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-15-699cf863356cf50c",
+    "version": 1796415422,
+    "width": 2000,
+    "digest": "699cf863356cf50cd1558225bdb201667a422970a0f718202c71182972f6560d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(16).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-16-eb7ff4ea786faf19",
+    "version": 1796415434,
+    "width": 3840,
+    "digest": "eb7ff4ea786faf1998c46e3222c733a452cc9c439538ee73e644ebc1484eef32",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(17).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-17-22ff4e11af0e732d",
+    "version": 1796415422,
+    "width": 1080,
+    "digest": "22ff4e11af0e732d0973bc157499aeb5207599dfaec1a03463b945a5f60801f6",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(18).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-18-e51fbe4226e2b375",
+    "version": 1796415423,
+    "width": 2000,
+    "digest": "e51fbe4226e2b375c649800e7306f7039278a6b69781da29c0692a89b532884a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(19).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-19-b75fac6dd15eac56",
+    "version": 1796415437,
+    "width": 3840,
+    "digest": "b75fac6dd15eac56fdcc50b0512c3541b998bbf7780d0a31ec4a447a8f94267d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(2).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-2-810b35dae23e35ae",
+    "version": 1796415437,
+    "width": 3840,
+    "digest": "810b35dae23e35ae186605f0ffce71b71de284b1d6d4bf464099d0c050d2bde6",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(3).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-3-7fc30012ee35a401",
+    "version": 1796415425,
+    "width": 1080,
+    "digest": "7fc30012ee35a401907e84fda174fc4e212cdf84614eded2882701eebb565347",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(4).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-4-7ce68186e03cbb14",
+    "version": 1796415426,
+    "width": 1200,
+    "digest": "7ce68186e03cbb14e6dbcc7c5ae98d53d5771e44fee99f28ed179df0d711215c",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(5).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-5-c77e4a4695612298",
+    "version": 1796415428,
+    "width": 1200,
+    "digest": "c77e4a469561229877d8c87e2456ea71128027f23040bc1fda9e884ac1640c43",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(6).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-6-18132a1257a2bba0",
+    "version": 1796415430,
+    "width": 1536,
+    "digest": "18132a1257a2bba0467e91ef3290a1d87fcf095047af8065a65ab17359c349ef",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(7).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-7-c2d57451c26592b9",
+    "version": 1796415432,
+    "width": 2000,
+    "digest": "c2d57451c26592b903a78395a4186e0dbb3565827001f07b3d4676153613b3f1",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(8).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-8-aedc252ffb565c2f",
+    "version": 1796415433,
+    "width": 1125,
+    "digest": "aedc252ffb565c2f742927bff1ec68e711d31f76454b844adc068b09d57a0cd9",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/S%C4%B0GMA%20ISI%20POMPASI/sigma%20%C4%B1s%C4%B1%20pompas%C4%B1%20(9).jpg": {
+    "id": "cl-isitma/site/sigma-s-pompas-9-591d708214b10229",
+    "version": 1796415435,
+    "width": 1125,
+    "digest": "591d708214b10229175e007474cb4310282683d65bc35a15141a40e90a14c782",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/samsung%20%C4%B1s%C4%B1%20pompaas%C4%B1/samsung%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1.jpg": {
+    "id": "cl-isitma/site/samsung-monoblok-s-pompas-dd04c59787a47ac8",
+    "version": 1796415391,
+    "width": 1200,
+    "digest": "dd04c59787a47ac8a0408e2779322c5412b0db8895850b47a4935b1df8126220",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/samsung%20%C4%B1s%C4%B1%20pompaas%C4%B1/samsung%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(2).jpg": {
+    "id": "cl-isitma/site/samsung-monoblok-s-pompas-2-e135801d85dc9827",
+    "version": 1796415390,
+    "width": 1200,
+    "digest": "e135801d85dc9827b1ee0ca418594654e4c6d26d887bf93017c6e1bd8737731b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1.jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-1634ec5d1e284491",
+    "version": 1796415421,
+    "width": 3840,
+    "digest": "1634ec5d1e2844911400447699e38a2a0ea5b4ea32e620b2dc88f13c0b79c882",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(10).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-10-567f1fc57433dda7",
+    "version": 1796415391,
+    "width": 1080,
+    "digest": "567f1fc57433dda7204c442992f9ccd42caec9585f26034b178b8c5192b5fd30",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(11).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-11-3770d9d7ad6c965e",
+    "version": 1796415393,
+    "width": 1536,
+    "digest": "3770d9d7ad6c965e62d74ee08172d8a05cf2c2da52713804e6c505aa1d590811",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(12).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-12-298e700c6ac77577",
+    "version": 1796415392,
+    "width": 1536,
+    "digest": "298e700c6ac77577590d897274e32ebca69dab9d304a7fc36ada2d79da888903",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(13).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-13-9587903a592952c3",
+    "version": 1796415394,
+    "width": 1536,
+    "digest": "9587903a592952c312702ab8f8fe3ba01a4dce3fa063ff496a72f4cd2919844f",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(14).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-14-b0b06a4111c6135b",
+    "version": 1796415393,
+    "width": 1125,
+    "digest": "b0b06a4111c6135bd47118a56950db98037d9a7a88f83bec84a510b344f208ba",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(15).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-15-67c1db4b0fb39a9c",
+    "version": 1796415396,
+    "width": 1536,
+    "digest": "67c1db4b0fb39a9cd2195c857f4f742fd08ba8ad7ff083f483b661d87abb190b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(16).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-16-691b4fe9155f6493",
+    "version": 1796415396,
+    "width": 1125,
+    "digest": "691b4fe9155f649392f9c7792045a052e88df055b46549688ddcf8970b80c0a8",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(17).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-17-fe10df24c989b15b",
+    "version": 1796415394,
+    "width": 899,
+    "digest": "fe10df24c989b15bb64f13119be960b9069bb25b0a89c37182c2b70a91dc8928",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(18).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-18-23abb22c2bea8c5f",
+    "version": 1796415395,
+    "width": 1200,
+    "digest": "23abb22c2bea8c5fb78a3668b76e87b5885f3fcc1c8214029af0c71a013a4c5b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(19).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-19-15ec366a6282511c",
+    "version": 1796415397,
+    "width": 1536,
+    "digest": "15ec366a6282511ce3be736d1c0431f9f3ac76ddc9c83100b10bd0c43ba4e90a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(2).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-2-b0a93a6623fe98df",
+    "version": 1796415397,
+    "width": 1536,
+    "digest": "b0a93a6623fe98dfc2262058babe7b018844c5b2ab90078298d79a039cbbc7eb",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(20).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-20-67f25be30cc6c55b",
+    "version": 1796415398,
+    "width": 1125,
+    "digest": "67f25be30cc6c55b18c810e5e16b1404b0622d71840c77501c9c45fe621a1ea4",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(21).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-21-3170f70f8775f39a",
+    "version": 1796415398,
+    "width": 1080,
+    "digest": "3170f70f8775f39a68cb1c8bd266c270e95c4bfdce07caf4f3ca00d68de3a6eb",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(22).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-22-5b863163eb463ff5",
+    "version": 1796415399,
+    "width": 1125,
+    "digest": "5b863163eb463ff5c1368c9165ce6581da12a7f643c993507a3e863e23ff77c8",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(23).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-23-a60be31721d3bc90",
+    "version": 1796415399,
+    "width": 1200,
+    "digest": "a60be31721d3bc90b2b15f994ca70a5a038261a241137c045d65d2d10ee8d09a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(24).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-24-c4f562439be9a5ec",
+    "version": 1796415399,
+    "width": 1200,
+    "digest": "c4f562439be9a5ec093f218cf3ffdd4dac4fded7e4fe97d4b3dfc94482bf6e3b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(25).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-25-6183a7160de12ef0",
+    "version": 1796415402,
+    "width": 1536,
+    "digest": "6183a7160de12ef0e1b00d246ae6db5d4bfe542dc5c49eb18aa3862b7998afa5",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(26).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-26-a1d103d6af5ba605",
+    "version": 1796415404,
+    "width": 1536,
+    "digest": "a1d103d6af5ba60529c03c6127ce00b60a88df1217973c6b0d13aa69da009d21",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(27).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-27-13cfe99b6ea08925",
+    "version": 1796415400,
+    "width": 1536,
+    "digest": "13cfe99b6ea08925f4c50baa0c7b42ad5759ce970ddf23153975d26ea9b3317a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(28).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-28-6ed181804f8f068f",
+    "version": 1796415402,
+    "width": 1536,
+    "digest": "6ed181804f8f068fca8142a52a83530972dcc1575b200a53e5fe3ab52493ae37",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(29).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-29-cf00695a45049638",
+    "version": 1796415403,
+    "width": 1536,
+    "digest": "cf00695a45049638cbe3c2e08cf32b7c7606481527383cfb5a06cfbb55e93079",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(3).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-3-4017f00db804a34a",
+    "version": 1796415407,
+    "width": 1536,
+    "digest": "4017f00db804a34a3af39c3917426e783c743ad974d5d1df54d5eeb14c60d683",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(30).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-30-41288a2122cc930a",
+    "version": 1796415407,
+    "width": 1536,
+    "digest": "41288a2122cc930a3f17fe05eae734b55e13f91031f66162c0adaeb2a5e84f97",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(31).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-31-b75e2b86abfee995",
+    "version": 1796415406,
+    "width": 1125,
+    "digest": "b75e2b86abfee995b6204a5298ce53b89a245e3f065de1ff0ec9a6fe0e5fd7ca",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(32).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-32-b2e02defd67cc61f",
+    "version": 1796415406,
+    "width": 922,
+    "digest": "b2e02defd67cc61f7355763d2d4a6ea64e6140d97dc41fcb904c9e22a3edcfe5",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(33).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-33-9f001a50797f2c56",
+    "version": 1796415407,
+    "width": 1197,
+    "digest": "9f001a50797f2c5698b262b745cecd53cf8de141b24d6136fc37f5ab41546c3d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(34).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-34-38e43de4171773f8",
+    "version": 1796415408,
+    "width": 922,
+    "digest": "38e43de4171773f855d04ce47ae9767e8ac52050059d180c54a54d89053ddf4c",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(35).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-35-a2dbae209ebccd65",
+    "version": 1796415408,
+    "width": 922,
+    "digest": "a2dbae209ebccd65ffda20bd64a48685cf8812bff285db778417e9d3fc9b9f47",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(36).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-36-63b75137b9984b48",
+    "version": 1796415409,
+    "width": 922,
+    "digest": "63b75137b9984b48277b9187dc06ab432c3a32258602d103b2cc67c1f181a45c",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(37).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-37-a6e65267355cac9a",
+    "version": 1796415410,
+    "width": 922,
+    "digest": "a6e65267355cac9af6cef1c707cb072d1a780a30d74691f6db762bc9e4fa0455",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(38).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-38-b14f3a6f52396158",
+    "version": 1796415410,
+    "width": 922,
+    "digest": "b14f3a6f52396158918c948d0d1d64cb4ae14e93e6edcb0976bf706b3e083ed0",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(39).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-39-bef3a6d6fd0227fc",
+    "version": 1796415411,
+    "width": 1536,
+    "digest": "bef3a6d6fd0227fc44651f73067d1897aa65e5a65453ea5c05bf8c6abe70c01d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(4).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-4-e0c607c6f1ae8cfd",
+    "version": 1796415415,
+    "width": 3840,
+    "digest": "e0c607c6f1ae8cfdbf7656cd17dcf1414a23c0de7f589e5e2092c7cd13736fb0",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(40).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-40-1e36d4b9ebcf6626",
+    "version": 1796415411,
+    "width": 1125,
+    "digest": "1e36d4b9ebcf66268e77fb0fcfeaf3302563b3e2414c5af3b710082648ee94fc",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(41).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-41-82895588078ee37c",
+    "version": 1796415413,
+    "width": 1125,
+    "digest": "82895588078ee37c6e8fbad90cb76a983d1a3460d03aeb83bad3204c6d8d9ac8",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(42).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-42-623497596cd1619d",
+    "version": 1796415413,
+    "width": 1536,
+    "digest": "623497596cd1619d25a03534ed1e0747bd865e13bce511797f34c65a250aa0ad",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(43).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-43-b90b7e260294a641",
+    "version": 1796415412,
+    "width": 1200,
+    "digest": "b90b7e260294a6417796206f516178d004761ba0f0745dfa33b0410fbfe95087",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(44).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-44-5df246b5602b5d8c",
+    "version": 1796415414,
+    "width": 899,
+    "digest": "5df246b5602b5d8ce4c96a615119d3e73433eb4eecba525270adec28f1179555",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(45).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-45-624892e31910e600",
+    "version": 1796415414,
+    "width": 1080,
+    "digest": "624892e31910e6000dff01b2dbc4cfc552db2d9fe48a70f576be73f457b3db53",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(46).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-46-5543ad10afb21848",
+    "version": 1796415415,
+    "width": 1500,
+    "digest": "5543ad10afb2184808ff130cfc8242d960903482eb9255f10e6b52dcaa72ba39",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(47).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-47-0c6e33c07234e022",
+    "version": 1796415415,
+    "width": 1197,
+    "digest": "0c6e33c07234e0223e09482aad7364499b707daae41c84db0679c5267862c850",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(48).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-48-61a416b18bad715f",
+    "version": 1796415415,
+    "width": 1197,
+    "digest": "61a416b18bad715f3f9a651a1c502f6f8e5fc77ef54518536600421442cc3cdf",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(49).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-49-ea5be74b3afc06ec",
+    "version": 1796415416,
+    "width": 1197,
+    "digest": "ea5be74b3afc06ec965bffd0a5525e7bf7aa4a77ca90518c6caab1269705e240",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(5).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-5-6d361d734f81cf2d",
+    "version": 1796415416,
+    "width": 1080,
+    "digest": "6d361d734f81cf2d18064529e4cf19a36c9edc3954216f9e4267b24e50676c53",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(50).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-50-5f0526508ed1a309",
+    "version": 1796415416,
+    "width": 1197,
+    "digest": "5f0526508ed1a3096e8ad547d209de5635d42f164d7d7a9660cc06eca41289ad",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(6).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-6-817f18ecb20e3f7c",
+    "version": 1796415416,
+    "width": 1080,
+    "digest": "817f18ecb20e3f7c424edce64a784b0b2380c8a27669e9abe69b772f8044f995",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(7).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-7-b3aa02c6ee5bf1d4",
+    "version": 1796415417,
+    "width": 1080,
+    "digest": "b3aa02c6ee5bf1d40c71421743ce42341bd33e0ed25fc6c9c5f5ae866340f6b8",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(8).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-8-16adaa288b9ea885",
+    "version": 1796415417,
+    "width": 1080,
+    "digest": "16adaa288b9ea885a80e7443f34b1345b7fdec65a590f7d5659dbf6df7b79a87",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/SOBA/ify%C4%B1l%20ev%20tipi%20kalorifer%20sobalar%C4%B1%20(9).jpg": {
+    "id": "cl-isitma/site/ify-l-ev-tipi-kalorifer-sobalar-9-fb0bf092bc829192",
+    "version": 1796415417,
+    "width": 1080,
+    "digest": "fb0bf092bc8291921c4348b698ce552051ce340327d0d217ba2f6849d8427d3d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0229.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0229-991c1b22e74f81f6",
+    "version": 1796415437,
+    "width": 1080,
+    "digest": "991c1b22e74f81f624e8f23eb21fcfa43cfa917b81cb12abc53faf9b4a64cd60",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0234.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0234-07fb1709e9ecfaea",
+    "version": 1796415439,
+    "width": 1080,
+    "digest": "07fb1709e9ecfaea22b395c68b9d6b8c7d9a57063f74ea874d40c36c03286147",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0237.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0237-3339f9c38f7dfa70",
+    "version": 1796415439,
+    "width": 1080,
+    "digest": "3339f9c38f7dfa70a500cfc0efaf7811d0b47c7b429e238007fccaf9362e6397",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0422.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0422-accf2a977a2909f3",
+    "version": 1796415440,
+    "width": 1530,
+    "digest": "accf2a977a2909f3d8f40d4425cb2bc9bc388023bf840112aa4164c7bcdfd1ed",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0452.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0452-25a118197f894c33",
+    "version": 1796415441,
+    "width": 900,
+    "digest": "25a118197f894c334c1d7f4bcbc58308ab2ea8665ce796bd1983170480ecc777",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0453.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0453-2072b877cdbd379b",
+    "version": 1796415442,
+    "width": 900,
+    "digest": "2072b877cdbd379b9b5f236cb07fbc9a4ea244205bfa1320ffbb2b07c7dc8768",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0459.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0459-cb8b857d94c262dd",
+    "version": 1796415444,
+    "width": 900,
+    "digest": "cb8b857d94c262ddac3675c577dd09de9cf447ca63ab75bee10eb2ec60398592",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0463.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0463-fde5fc9f20c2d24c",
+    "version": 1796415447,
+    "width": 1125,
+    "digest": "fde5fc9f20c2d24c633738c591189809df9d34e8bde0d39a3251b11be2cd8b5a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0464.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0464-752b4cb092a687f2",
+    "version": 1796415446,
+    "width": 1125,
+    "digest": "752b4cb092a687f2e94deef841971f7189b951ef45153e273b2e4f7db4f92a74",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0474.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0474-aa23fefeffea9be5",
+    "version": 1796415446,
+    "width": 1600,
+    "digest": "aa23fefeffea9be54f630fb121daacdd56811d8b5166e40a48c9c2b50c3cd880",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0559.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0559-d5b0965fbdb96fb1",
+    "version": 1796415448,
+    "width": 1125,
+    "digest": "d5b0965fbdb96fb1216111787a500bf15582e7f5c0f991cb84c6a7a957f293de",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0560.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0560-446406d71382acb8",
+    "version": 1796415449,
+    "width": 1125,
+    "digest": "446406d71382acb85ebbd701197313f10f8607ea00c9aa8e9f5b1845cf9a3d2b",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0569.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0569-869e7b4c2b7cc456",
+    "version": 1796415449,
+    "width": 2000,
+    "digest": "869e7b4c2b7cc4567928030f1ae4b3f811c33fe674503d37ddf7352b16c94b06",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0573.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0573-f915c043e44439f6",
+    "version": 1796415451,
+    "width": 1125,
+    "digest": "f915c043e44439f67ce80855c882ca99de8196b6f22667dde8365682c0d86b45",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0576.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0576-045ffb196407e3aa",
+    "version": 1796415464,
+    "width": 3024,
+    "digest": "045ffb196407e3aa976d5ce964d8a81c76f9b206d9fea7b09f191748b4caac48",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0581.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0581-f6b535468a981fd6",
+    "version": 1796415466,
+    "width": 3840,
+    "digest": "f6b535468a981fd64f89f6a772c3c79080b4d7fd7761f78a2d69337453bf2448",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0621.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0621-64d362eb36fe20f1",
+    "version": 1796415453,
+    "width": 1125,
+    "digest": "64d362eb36fe20f144506a3303786675acda5ace8952628b3383d083e8487007",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0622.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0622-ebe85248f2240143",
+    "version": 1796415455,
+    "width": 1125,
+    "digest": "ebe85248f224014332ad422f23f571b1dd2a63c144be76b00133224d66be3457",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/TOMATECH/IMG-20260810-WA0788.jpg": {
+    "id": "cl-isitma/site/img-20260810-wa0788-25db689ae4251213",
+    "version": 1796415458,
+    "width": 1125,
+    "digest": "25db689ae4251213c51605dcade5f51f136ab74b639e36aa9df5186f7994e5ec",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1.jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-0591aaae877299d6",
+    "version": 1796415468,
+    "width": 1200,
+    "digest": "0591aaae877299d6bbe9de0b1c8bf20ca0e8cd972e988cb26af0144358a4a9e7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(2).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-2-2b2576a26119bd82",
+    "version": 1796415459,
+    "width": 1200,
+    "digest": "2b2576a26119bd82e21e799d9a5d1e84535daaef01b032cb9f041d90c87db765",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(3).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-3-a351fe472ace018e",
+    "version": 1796415460,
+    "width": 2000,
+    "digest": "a351fe472ace018edc7b821f24f5b9ed63cbeb35655b96f8f06568a3858b91d1",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(4).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-4-1d296d7c654feaa3",
+    "version": 1796415462,
+    "width": 1200,
+    "digest": "1d296d7c654feaa375f47bce04912bac6518bde51b646ae16e81f259b4b5beba",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(5).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-5-5c33183f9441276f",
+    "version": 1796415463,
+    "width": 1200,
+    "digest": "5c33183f9441276fea7731c1ffcdad421cd3200e876336614192feae888501f0",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(6).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-6-1f76f8780737084d",
+    "version": 1796415465,
+    "width": 1200,
+    "digest": "1f76f8780737084df2185fdeb9743bdbe8df69ccacffb24b04374580dcdf0b5d",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(7).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-7-997dc0e40107f945",
+    "version": 1796415465,
+    "width": 1200,
+    "digest": "997dc0e40107f94582d63339fe17e05720c9dfd868ffe38169090ce874da6c6e",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20(8).jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-8-273bebcfeb0191da",
+    "version": 1796415466,
+    "width": 1200,
+    "digest": "273bebcfeb0191da7bac3d84d088cf997e988ac1cd5dc2c7bab2d155ba700832",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/tommatech/tommatech%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnitesi.jpg": {
+    "id": "cl-isitma/site/tommatech-monoblok-s-pompas-d-s-unitesi-accf2a977a2909f3",
+    "version": 1796415469,
+    "width": 1530,
+    "digest": "accf2a977a2909f3d8f40d4425cb2bc9bc388023bf840112aa4164c7bcdfd1ed",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/YERDEN%20ISITMA/yerden%20%C4%B1s%C4%B1tma.jpeg": {
+    "id": "cl-isitma/site/yerden-s-tma-8721c7718c5dc35c",
+    "version": 1796415475,
+    "width": 1125,
+    "digest": "8721c7718c5dc35c922a748513ce44d3cbf9532c41349214cb76f41549376f74",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/YERDEN%20ISITMA/yerden%20%C4%B1s%C4%B1tma.jpg": {
+    "id": "cl-isitma/site/yerden-s-tma-c43f9a69c7ac5745",
+    "version": 1796415472,
+    "width": 946,
+    "digest": "c43f9a69c7ac574579d4da358d4a2c239986ffdea5e445350b09ae7e5878cc30",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/YERDEN%20ISITMA/yerden%20%C4%B1s%C4%B1tma%20(2).jpeg": {
+    "id": "cl-isitma/site/yerden-s-tma-2-d8712ba5324e40e8",
+    "version": 1796415468,
+    "width": 1125,
+    "digest": "d8712ba5324e40e8a4c28f2373580f111a765f956bf69326a8eabf5051734385",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/YERDEN%20ISITMA/yerden%20%C4%B1s%C4%B1tma%20(2).jpg": {
+    "id": "cl-isitma/site/yerden-s-tma-2-acb8ca29bea48eb2",
+    "version": 1796415469,
+    "width": 1125,
+    "digest": "acb8ca29bea48eb248f6f3c454689f2b20454a95a329a50f39a7272c71daa21e",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/YERDEN%20ISITMA/yerden%20%C4%B1s%C4%B1tma%20(3).jpeg": {
+    "id": "cl-isitma/site/yerden-s-tma-3-8cd1a23467fd1404",
+    "version": 1796415471,
+    "width": 1125,
+    "digest": "8cd1a23467fd1404efd78299bc76e85e487503f9e0aab4d3fa0a1270d807de3a",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/YERDEN%20ISITMA/yerden%20%C4%B1s%C4%B1tma%20(3).jpg": {
+    "id": "cl-isitma/site/yerden-s-tma-3-6e11fa314b62f30d",
+    "version": 1796415471,
+    "width": 946,
+    "digest": "6e11fa314b62f30d32e056c4381af2c811213d521a0c770adf34d54e3095c5d7",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/ZESS%20ISI/zess%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite%20ve%20di%C4%9Fer%20sistemleri.jpg": {
+    "id": "cl-isitma/site/zess-monoblok-s-pompas-d-s-unite-ve-diger-sis-c614620f7b27bd91",
+    "version": 1796415480,
+    "width": 2000,
+    "digest": "c614620f7b27bd91d1b08e7100b27ad27a0fe31582cf09517ae68b23d4be6ee9",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/ZESS%20ISI/zess%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite%20ve%20di%C4%9Fer%20sistemleri%20(2).jpg": {
+    "id": "cl-isitma/site/zess-monoblok-s-pompas-d-s-unite-ve-diger-sis-69eb3ea5db87240b",
+    "version": 1796415476,
+    "width": 1200,
+    "digest": "69eb3ea5db87240b29f8b24c86f48d63abfba3826edee9bc67792f72f7682c7e",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/ZESS%20ISI/zess%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite%20ve%20di%C4%9Fer%20sistemleri%20(3).jpg": {
+    "id": "cl-isitma/site/zess-monoblok-s-pompas-d-s-unite-ve-diger-sis-9482ae2eef575628",
+    "version": 1796415473,
+    "width": 900,
+    "digest": "9482ae2eef5756286c3314345cbefe03b80022ffc0cb3f5809e8398952e7b643",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/ZESS%20ISI/zess%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite%20ve%20di%C4%9Fer%20sistemleri%20(4).jpg": {
+    "id": "cl-isitma/site/zess-monoblok-s-pompas-d-s-unite-ve-diger-sis-24644c664fad735e",
+    "version": 1796415476,
+    "width": 1125,
+    "digest": "24644c664fad735eac55bef0947dcfcacd8f204cdd90d65adc5faef5b89ef3ed",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/ZESS%20ISI/zess%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite%20ve%20di%C4%9Fer%20sistemleri%20(5).jpg": {
+    "id": "cl-isitma/site/zess-monoblok-s-pompas-d-s-unite-ve-diger-sis-233e2b5d54ff7e77",
+    "version": 1796415490,
+    "width": 3840,
+    "digest": "233e2b5d54ff7e771b83b121d03dcb9336b0e3aa6412f2294c1c8d6a0cabd891",
+    "account": "jppwd0ec"
+  },
+  "/isgorselleri/ZESS%20ISI/zess%20monoblok%20%C4%B1s%C4%B1%20pompas%C4%B1%20d%C4%B1%C5%9F%20%C3%BCnite%20ve%20di%C4%9Fer%20sistemleri%20(6).jpg": {
+    "id": "cl-isitma/site/zess-monoblok-s-pompas-d-s-unite-ve-diger-sis-22ee2de8b9ab88fe",
+    "version": 1796415488,
+    "width": 3024,
+    "digest": "22ee2de8b9ab88fe7b6032af461b5a77fb96f16d0226403e3df8aea0fba4372f",
     "account": "jppwd0ec"
   },
   "https://images.samsung.com/is/image/samsung/assets/tr/business/air-conditioners/about-us/2025_hvac-about-us_n01_kv_pc.jpg": {

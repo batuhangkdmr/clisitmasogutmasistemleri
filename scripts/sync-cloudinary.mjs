@@ -13,7 +13,9 @@ if (!cloud || !key || !secret || !/^[a-z0-9-]+$/i.test(cloud)) {
 
 const manifestPath = "app/lib/cloudinary-assets.json";
 const previous = JSON.parse(await readFile(manifestPath, "utf8"));
-const manifest = Object.fromEntries(Object.entries(previous).filter(([, asset]) => asset.account === cloud));
+const galleryOnly = process.argv.includes("--work-gallery");
+const manifest = galleryOnly ? { ...previous }
+  : Object.fromEntries(Object.entries(previous).filter(([, asset]) => asset.account === cloud));
 
 async function localImages(directory = "public", parent = "") {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -26,10 +28,10 @@ async function localImages(directory = "public", parent = "") {
   return assets.flat();
 }
 
-const files = [
+const files = (galleryOnly ? await localImages("public/isgorselleri", "/isgorselleri") : [
   ...await localImages(),
   ...new Set(klimalar.map(([, , , src]) => src)),
-].map((item) => typeof item === "string" ? { src: item } : item);
+]).map((item) => typeof item === "string" ? { src: item } : item);
 const errors = [];
 let uploaded = 0;
 let reused = 0;

@@ -15,7 +15,10 @@ export const homeFields = {
   ],
   contact: [
     ["title", "İletişim başlığı", 60, "İletişim"],
-    ["phone", "Telefon", 35, site.phones[0].display],
+    ["phoneLabel", "Birinci kişi", 80, site.phones[0].label],
+    ["phone", "Birinci telefon", 35, site.phones[0].display, "tel"],
+    ["secondPhoneLabel", "İkinci kişi", 80, site.phones[1].label],
+    ["secondPhone", "İkinci telefon", 35, site.phones[1].display, "tel"],
     ["email", "E-posta", 160, site.email, "email"],
     ["addressTitle", "Adres başlığı", 60, "Adres"],
     ["address", "Adres", 250, site.address.full, "textarea"],
@@ -46,9 +49,16 @@ export const homeFields = {
 
 export const homeSlideIds = slideDefaults.map(([id]) => id);
 
-export function contactPhoneHref(phone) {
-  const standard = site.phones[0];
-  return `tel:${phone === standard.display ? standard.tel : phone.replace(/[^+0-9]/g, "")}`;
+export function contactPhones(catalog) {
+  const contact = catalog.home?.contact ?? {};
+  return [["phoneLabel", "phone"], ["secondPhoneLabel", "secondPhone"]].map(([labelKey, phoneKey], index) => {
+    const fallback = site.phones[index];
+    const label = contact[labelKey]?.trim() || fallback.label;
+    const number = contact[phoneKey]?.trim();
+    const digits = number?.replace(/[^+0-9]/g, "");
+    const tel = digits?.match(/^0[0-9]{10}$/) ? `+90${digits.slice(1)}` : digits;
+    return { label, display: !tel || tel === fallback.tel ? fallback.display : number, tel: tel || fallback.tel };
+  });
 }
 
 export function homeContent(catalog) {
@@ -61,6 +71,15 @@ export function homeContent(catalog) {
     },
   ]));
   const removedSlideIds = new Set(saved.removedSlideIds ?? []);
+  const savedAddress = sections.contact.address?.replace(/\s+/g, " ").trim();
+  if (!savedAddress || /^19 Mayıs Mahallesi, 667\. Sokak 5\/2\s*B(?:, Tekkeköy\s*\/\s*Samsun)?$/iu.test(savedAddress)) {
+    sections.contact.address = site.address.full;
+  }
+  const [firstPhone, secondPhone] = contactPhones(catalog);
+  Object.assign(sections.contact, {
+    phoneLabel: firstPhone.label, phone: firstPhone.display,
+    secondPhoneLabel: secondPhone.label, secondPhone: secondPhone.display,
+  });
   const slides = [
     ...slideDefaults.map(([id, title, description, alt, objectPosition]) => ({
       id, title, description, alt, objectPosition, image: `/assets/hero-${id}.webp`,

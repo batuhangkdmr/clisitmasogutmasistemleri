@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Breadcrumb from "../components/Breadcrumb";
+import PhoneLinks from "../components/PhoneLinks";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { pageMetadata } from "../lib/seo";
@@ -35,7 +36,8 @@ const pages = {
     sections: [
       {
         title: "1. Kim işliyor?",
-        body: `${site.name} — ${site.address.full}. Tel: ${site.phones.map((p) => p.display).join(" / ")}.`,
+        body: `${site.name} — ${site.address.full}.`,
+        phones: true,
       },
       {
         title: "2. Hangi bilgiler?",
@@ -71,7 +73,8 @@ const pages = {
     sections: [
       {
         title: "1. Veri sorumlusu",
-        body: `Veri sorumlusu ${site.name}’dır. Adresimiz ${site.address.full}. İşletmeyle iletişim için ${site.email} adresine yazabilir veya ${site.phones[0].display} numarasını arayabilirsiniz.`,
+        body: `Veri sorumlusu ${site.name}’dır. Adresimiz ${site.address.full}. İşletmeyle iletişim için ${site.email} adresine yazabilir veya aşağıdaki numaralardan birini arayabilirsiniz.`,
+        phones: true,
       },
       {
         title: "2. Hangi verileri nasıl topluyoruz?",
@@ -144,7 +147,8 @@ const pages = {
       },
       {
         title: "5. İletişim",
-        body: `${site.name} — ${site.address.full}. Tel: ${site.phones.map((p) => p.display).join(" / ")}.`,
+        body: `${site.name} — ${site.address.full}.`,
+        phones: true,
       },
     ],
   },
@@ -220,6 +224,7 @@ export default async function Page({ params }) {
                 <section className="legal-block" key={section.title}>
                   <h2>{section.title}</h2>
                     {section.body && <p>{section.body}</p>}
+                    {section.phones && <div className="legal-phone-links"><PhoneLinks /></div>}
                     {section.items && (
                       <ul>
                         {section.items.map((item) => <li key={item}>{item}</li>)}
@@ -234,9 +239,7 @@ export default async function Page({ params }) {
               <Link className="button primary" href="/">
                 Ana sayfaya dön <span>→</span>
               </Link>
-              <a className="phone-link" href={`tel:${site.phones[0].tel}`}>
-                {site.phones[0].display}
-              </a>
+              <PhoneLinks className="phone-link" />
             </div>
           ) : null}
 

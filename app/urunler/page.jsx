@@ -13,6 +13,11 @@ import { partnerBrands } from "../lib/partner-brands";
 import { cloudinaryAssetUrl } from "../lib/cloudinary-loader";
 
 const heroImage = cloudinaryAssetUrl("/assets/cl-urun-katalogu.webp");
+const boilerCatalog = {
+  title: "Samsun Yoğuşmalı Kombi Modelleri",
+  heading: "Yoğuşmalı kombi modelleri",
+  description: "Samsun Tekkeköy’de CL Isıtma’nın yoğuşmalı kombi modellerini ve markalarını inceleyin. Fiyat, stok ve montaj seçenekleri için ekibimize ulaşın.",
+};
 const questions = [
   ["Fiyat ve stok bilgisini nasıl alırım?", "Ürün detayındaki WhatsApp düğmesine dokunun. Mesajınızda ürün modeli hazır gelir."],
   ["Klima veya kombi kapasitesini nasıl seçerim?", "Kullanım alanı ve mevcut tesisatı paylaşın. İhtiyaç duyduğunuz kapasiteyi birlikte değerlendirelim."],
@@ -60,8 +65,8 @@ export async function generateMetadata({ searchParams }) {
   const hasCategoryProducts = category && matchingProducts(catalog, "", slug).length > 0;
   return pageMetadata({
     path: category ? catalogUrl({ kategori: category.slug }) : path,
-    title: category ? `${category.name} – Samsun Tekkeköy` : "Ürünlerimiz – Samsun Isıtma ve Soğutma",
-    description: category?.summary || (category
+    title: category?.slug === "kombiler" ? boilerCatalog.title : category ? `${category.name} – Samsun Tekkeköy` : "Ürünlerimiz – Samsun Isıtma ve Soğutma",
+    description: (category?.slug === "kombiler" && boilerCatalog.description) || category?.summary || (category
       ? `Samsun Tekkeköy’de CL Isıtma’nın ${category.name} kategorisindeki ürünleri inceleyin. Model ve montaj bilgisi için WhatsApp’tan ulaşın.`
       : "CL Isıtma’nın Samsun Tekkeköy’deki ısıtma, soğutma ve tesisat ürünlerini inceleyin. Marka, model ve montaj bilgisi için WhatsApp’tan ulaşın."),
     noindex: filtered || Boolean(slug && !hasCategoryProducts),
@@ -107,6 +112,7 @@ export default async function ProductsPage({ searchParams }) {
     })),
   ];
   const emptyCategory = currentCategory && categoryProducts.length === 0;
+  const isBoilerCatalog = currentCategory?.slug === "kombiler";
 
   return (
     <>
@@ -119,11 +125,12 @@ export default async function ProductsPage({ searchParams }) {
             <div className={`catalog-hero-content${heroImage ? " catalog-hero-illustrated" : ""}`}>
               <div className="catalog-hero-copy">
                 <p className="home-kicker">Samsun / Tekkeköy</p>
-                <h1>{currentCategory?.name || "Isıtma ve soğutma ürünleri"}</h1>
-                <p className="store-lead">{currentCategory?.summary || "Klima, kombi, ısı pompası ve tesisat ürünlerini keşfedin. İhtiyacınıza uygun modeli seçmek için ekibimize danışın."}</p>
+                <h1>{isBoilerCatalog ? boilerCatalog.heading : currentCategory?.name || "Isıtma ve soğutma ürünleri"}</h1>
+                <p className="store-lead">{(isBoilerCatalog && boilerCatalog.description) || currentCategory?.summary || "Klima, kombi, ısı pompası ve tesisat ürünlerini keşfedin. İhtiyacınıza uygun modeli seçmek için ekibimize danışın."}</p>
                 <div className="catalog-hero-actions">
                   <a className="button primary" href="#catalog-heading">Kataloğu incele <span aria-hidden="true">↓</span></a>
                   <a className="catalog-hero-contact" href={quoteUrl()}>WhatsApp’tan bilgi alın <span aria-hidden="true">↗</span></a>
+                  {isBoilerCatalog && <Link href="/hizmetler/dogalgaz-kombi" className="catalog-hero-contact">Kombi montajı ve keşif <span aria-hidden="true">↗</span></Link>}
                 </div>
               </div>
               {heroImage && (

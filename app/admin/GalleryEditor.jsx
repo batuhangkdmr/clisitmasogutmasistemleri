@@ -3,6 +3,7 @@ import EditorForm from "./EditorForm";
 import ImagePicker from "./ImagePicker";
 import DeleteProduct from "./DeleteProduct";
 import { deleteGalleryPhoto, saveGalleryPhoto } from "./actions";
+import { galleryCategories } from "../lib/gallery";
 
 export default function GalleryEditor({ photo, publicHref }) {
   return (
@@ -14,6 +15,12 @@ export default function GalleryEditor({ photo, publicHref }) {
       </figure>}
       <EditorForm save={saveGalleryPhoto}>
         <input type="hidden" name="id" value={photo?.id ?? ""} />
+        <label>Kategori
+          <select name="category" defaultValue={photo?.category ?? ""} required>
+            <option value="" disabled>Kategori seçin</option>
+            {Object.entries(galleryCategories).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
         <label>Fotoğraf başlığı<input name="title" defaultValue={photo?.title} maxLength={120} required /></label>
         <label>Açıklama (isteğe bağlı)
           <textarea name="description" defaultValue={photo?.description} maxLength={500} rows={4} />

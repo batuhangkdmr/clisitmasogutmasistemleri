@@ -4,11 +4,12 @@ import Link from "next/link";
 import { connection } from "next/server";
 import Breadcrumb from "../components/Breadcrumb";
 import ContactForm from "../components/ContactForm";
+import PhoneLinks from "../components/PhoneLinks";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
 import { mediaUrl } from "../lib/cloudinary-loader";
 import { readCatalog } from "../lib/catalog-store";
-import { contactPhoneHref, homeContent } from "../lib/home-content";
+import { contactPhones, homeContent } from "../lib/home-content";
 import { pageMetadata } from "../lib/seo";
 
 const path = "/iletisim";
@@ -23,8 +24,9 @@ export const metadata = pageMetadata({
 
 export default async function ContactPage() {
   await connection();
-  const { contact } = homeContent(await readCatalog());
-  const phoneHref = contactPhoneHref(contact.phone);
+  const catalog = await readCatalog();
+  const { contact } = homeContent(catalog);
+  const phones = contactPhones(catalog);
 
   return (
     <>
@@ -40,7 +42,7 @@ export default async function ContactPage() {
                 <p>Klima, kombi ve ısı pompası seçeneklerini sorun veya montaj, petek temizliği ve ücretsiz keşif için talebinizi iletin.</p>
                 <div className="corporate-actions">
                   <a className="button primary" href="#iletisim-formu">Talebinizi iletin <span aria-hidden="true">→</span></a>
-                  <a className="corporate-phone" href={phoneHref}>{contact.phone}</a>
+                  <PhoneLinks className="corporate-phone" phones={phones} />
                 </div>
               </div>
               {mediaUrl(storefront) !== storefront && (
@@ -66,7 +68,7 @@ export default async function ContactPage() {
           <aside className="contact-page-details" aria-labelledby="contact-details-title">
             <h2 id="contact-details-title">İletişim bilgilerimiz</h2>
             <address className="home-contact-info">
-              <div><span>Telefon</span><a href={phoneHref}>{contact.phone}</a></div>
+              <div><span>Telefon</span><PhoneLinks phones={phones} compact /></div>
               <div><span>E-posta</span><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
               <div><span>Adres</span><strong>{contact.address}</strong></div>
             </address>

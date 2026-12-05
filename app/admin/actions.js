@@ -7,16 +7,21 @@ import { URLSearchParams } from "node:url";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { authenticate, clearAdminSession, isAdmin } from "../lib/admin-auth";
-import { changeCatalog } from "../lib/catalog-store";
+import { changeCatalog, readCatalog } from "../lib/catalog-store";
 import { categoryTrail } from "../lib/catalog-view";
-import { catalogImagePublicId, destroyCatalogImage, uploadCatalogImage } from "../lib/catalog-upload";
+import { uploadCatalogImage } from "../lib/catalog-upload";
+import { cloudinaryImageKey, cloudinaryVideoKey, destroyCloudinaryMedia } from "../lib/cloudinary-delete.mjs";
+import { cloudinaryAssetUrl } from "../lib/cloudinary-loader";
+import { processProjectPhotos } from "../lib/home-projects";
 import { normalizeProductText } from "../lib/catalog";
 import { productTitle } from "../lib/catalog-seo";
 import { partnerBrands } from "../lib/partner-brands";
 import { blogPosts, orderedBlogPosts } from "../lib/blog";
 import { serviceSummaryLimit } from "../lib/blog-content";
 import { services } from "../lib/services";
-import { galleryPhotos } from "../lib/gallery";
+import { galleryCategories, galleryPhotos } from "../lib/gallery";
+import { galleryVideoRecords } from "../lib/gallery-videos";
+import { uploadGalleryVideo } from "../lib/gallery-video-upload";
 import { homeContent, homeFields, homeSlideIds } from "../lib/home-content";
 
 class InputError extends Error {}
@@ -77,16 +82,38 @@ function editorUrl(view, id, status) {
   return `/admin?${params}`;
 }
 
+const sharedMedia = [
+  "/assets/cl-hero.webp", "/assets/cl-logo.png", "/assets/cl-logo-transparent.png", "/galeri/firmayeri.jpg",
+  ...services.flatMap(({ photo, companionPhoto }) => [photo, companionPhoto]),
+  ...processProjectPhotos.map(({ src }) => src),
+];
+
+function imageMediaKey(src) {
+  return typeof src === "string" ? cloudinaryImageKey(src.startsWith("/") ? cloudinaryAssetUrl(src) : src) : null;
+}
+
 function catalogMediaIds(catalog) {
+  const { about, slides } = homeContent(catalog);
   const urls = [
+    ...sharedMedia,
     ...catalog.products.flatMap(({ images }) => (images ?? []).map(({ url }) => url)),
     ...partnerBrands(catalog).map(({ image }) => image?.url),
     ...blogPosts(catalog).map(({ cover }) => cover?.src),
     ...galleryPhotos(catalog).map(({ src }) => src),
-    catalog.home?.about?.image,
-    ...Object.values(catalog.home?.slides ?? {}).map(({ image }) => image),
+    about.image,
+    ...slides.map(({ image }) => image),
   ];
-  return new Set(urls.map(catalogImagePublicId).filter(Boolean));
+  return new Set([...urls.map(imageMediaKey), ...galleryVideoRecords(catalog).map(cloudinaryVideoKey)].filter(Boolean));
+}
+
+function queueUnusedMedia(catalog, candidates) {
+  const referenced = catalogMediaIds(catalog);
+  const queue = new Set(catalog.pendingMediaDeletes ?? []);
+  for (const key of candidates) {
+    if (key && !referenced.has(key)) queue.add(key);
+  }
+  if (queue.size || catalog.pendingMediaDeletes) catalog.pendingMediaDeletes = [...queue];
+  return queue.size;
 }
 
 async function cleanPendingMedia() {
@@ -95,11 +122,16 @@ async function cleanPendingMedia() {
     const used = catalogMediaIds(catalog);
     const pending = (catalog.pendingMediaDeletes ?? []).filter((id) => !used.has(id));
     const batch = pending.slice(0, 12);
-    const deleted = await Promise.all(batch.map(destroyCatalogImage));
+    const deleted = await Promise.all(batch.map(destroyCloudinaryMedia));
     catalog.pendingMediaDeletes = [...pending.slice(batch.length), ...batch.filter((id, index) => !deleted[index])];
     remaining = catalog.pendingMediaDeletes.length;
   });
   return remaining;
+}
+
+async function discardUnusedMedia(key) {
+  if (!key) return 0;
+  return changeCatalog((catalog) => queueUnusedMedia(catalog, [key])).then(cleanPendingMedia).catch(() => 1);
 }
 
 const mediaPendingMessage = "Değişiklik kaydedildi. Cloudinary temizliği sırada. Panelden tekrar deneyebilirsiniz.";
@@ -112,11 +144,7 @@ async function mutate(view, id, change, afterId = id, returnResult = false) {
       const before = trackMedia ? catalogMediaIds(catalog) : null;
       change(catalog);
       if (!before) return;
-      const after = catalogMediaIds(catalog);
-      const removed = [...before].filter((publicId) => !after.has(publicId));
-      const queued = new Set([...(catalog.pendingMediaDeletes ?? []), ...removed]);
-      if (queued.size || catalog.pendingMediaDeletes) catalog.pendingMediaDeletes = [...queued];
-      pending = queued.size;
+      pending = queueUnusedMedia(catalog, before);
     });
   } catch (error) {
     return writeError(error, view, id, returnResult);
@@ -136,10 +164,12 @@ async function mutate(view, id, change, afterId = id, returnResult = false) {
 export async function retryCatalogMediaCleanup(form) {
   await adminOnly();
   const requested = form.get("view");
+  const videoMode = form.get("kategori") === "videolar" && requested === "galeri";
   const view = ["blog", "markalar", "galeri", "anasayfa"].includes(requested) ? requested : "urunler";
   const remaining = await cleanPendingMedia().catch(() => 1);
   revalidatePath("/admin");
-  redirect(editorUrl(view, "", remaining ? "Cloudinary temizliği henüz tamamlanmadı." : "Cloudinary temizliği tamamlandı."));
+  const status = remaining ? "Cloudinary temizliği henüz tamamlanmadı." : "Cloudinary temizliği tamamlandı.";
+  redirect(videoMode ? galleryVideoEditorUrl(status) : editorUrl(view, "", status));
 }
 
 function writeError(error, view, id, returnResult) {
@@ -199,8 +229,8 @@ export async function saveHomeSection(form, keepValuesOnError = false) {
       throw new InputError("Düzenlenecek bölüm bulunamadı.");
     }
     fields = Object.fromEntries(homeFields[section].map(([key, , limit]) => [key, value(form, key, limit, true)]));
-    if (section === "contact" && (!/^\+?[0-9 ()-]{7,35}$/.test(fields.phone) ||
-        !/^\+?\d{7,15}$/.test(fields.phone.replace(/[^+0-9]/g, "")) ||
+    if (section === "contact" && ([fields.phone, fields.secondPhone].some((phone) =>
+        !/^\+?[0-9 ()-]{7,35}$/.test(phone) || !/^\+?\d{7,15}$/.test(phone.replace(/[^+0-9]/g, ""))) ||
         !/^[^\s:@?&#]+@[^\s:@?&#]+\.[^\s:@?&#]+$/.test(fields.email))) {
       throw new InputError("Geçerli bir telefon numarası ve e-posta adresi girin.");
     }
@@ -241,17 +271,8 @@ export async function saveHomeSection(form, keepValuesOnError = false) {
     }
   }, "", true);
 
-  if (section === "contact" && result.next) revalidatePath("/iletisim");
-  if (result.error && image) {
-    const publicId = catalogImagePublicId(image.url);
-    if (publicId) {
-      await changeCatalog((catalog) => {
-        if (!catalogMediaIds(catalog).has(publicId)) {
-          catalog.pendingMediaDeletes = [...new Set([...(catalog.pendingMediaDeletes ?? []), publicId])];
-        }
-      }).then(cleanPendingMedia).catch(() => {});
-    }
-  }
+  if (section === "contact" && result.next) revalidatePath("/", "layout");
+  if (result.error) await discardUnusedMedia(imageMediaKey(image?.url));
   if (keepValuesOnError) return result;
   redirect(result.next ?? editorUrl("anasayfa", "", result.error));
 }
@@ -264,7 +285,9 @@ export async function saveGalleryPhoto(form, keepValuesOnError = false) {
     fields = {
       title: value(form, "title", 120, true),
       description: value(form, "description", 500),
+      category: value(form, "category", 40, true),
     };
+    if (!Object.hasOwn(galleryCategories, fields.category)) throw new InputError("Geçerli bir galeri kategorisi seçin.");
     const file = form.get("image");
     if (!id && !file?.size) throw new InputError("Galeriye eklemek için bir fotoğraf seçin.");
     image = await selectedImage(file, fields.title);
@@ -284,14 +307,7 @@ export async function saveGalleryPhoto(form, keepValuesOnError = false) {
     catalog.galleryPhotos = old ? photos.map((entry) => entry.id === id ? photo : entry) : [photo, ...photos];
   }, "", true);
   if (result.error) {
-    const publicId = catalogImagePublicId(image?.url);
-    if (publicId) {
-      await changeCatalog((catalog) => {
-        if (!catalogMediaIds(catalog).has(publicId)) {
-          catalog.pendingMediaDeletes = [...new Set([...(catalog.pendingMediaDeletes ?? []), publicId])];
-        }
-      }).then(cleanPendingMedia).catch(() => {});
-    }
+    await discardUnusedMedia(imageMediaKey(image?.url));
     if (keepValuesOnError) return result;
     redirect(editorUrl("galeri", id, result.error));
   }
@@ -307,7 +323,103 @@ export async function deleteGalleryPhoto(form) {
     const photos = galleryPhotos(catalog);
     find(photos, id);
     catalog.galleryPhotos = photos.filter((photo) => photo.id !== id);
+    catalog.galleryHiddenPhotoIds = [...new Set([...(catalog.galleryHiddenPhotoIds ?? []), id])];
   }, "");
+}
+
+function galleryVideoEditorUrl(status, slug) {
+  const params = new URLSearchParams({ gorunum: "galeri", kategori: "videolar", durum: status });
+  if (slug) params.set("id", slug);
+  return `/admin?${params}#yonetim-editoru`;
+}
+
+function revalidateGalleryVideos() {
+  revalidatePath("/admin");
+  revalidatePath("/galeri", "layout");
+  revalidatePath("/sitemap.xml");
+}
+
+export async function saveGalleryVideo(form, keepValuesOnError = false) {
+  await adminOnly();
+  const id = String(form.get("id") ?? "");
+  let savedSlug, upload, pending;
+  try {
+    if (id && !/^[a-z0-9-]{1,120}$/.test(id)) throw new InputError("Video kaydı geçersiz.");
+    const title = value(form, "title", 120, true);
+    const file = form.get("video");
+    const base = id || slugify(title);
+    if (id && file?.size) {
+      const catalog = await readCatalog();
+      if (!catalog.available || !galleryVideoRecords(catalog).some(({ slug }) => slug === id)) {
+        throw new InputError("Video bulunamadı. Listeyi yenileyin.");
+      }
+    }
+    upload = !id || file?.size ? await uploadGalleryVideo(file).catch((error) => {
+      throw new InputError(error.message);
+    }) : null;
+    await changeCatalog((catalog) => {
+      const records = galleryVideoRecords(catalog);
+      const current = records.find(({ slug }) => slug === id);
+      if (id && !current) throw new InputError("Video bulunamadı. Listeyi yenileyin.");
+      const duplicate = upload && records.find(({ slug, account, publicId, digest }) =>
+        slug !== id && account === upload.account && (publicId === upload.publicId || digest === upload.digest));
+      if (duplicate) {
+        if (id) throw new InputError("Bu dosya başka bir video kaydında kullanılıyor.");
+        savedSlug = duplicate.slug;
+        pending = queueUnusedMedia(catalog, [cloudinaryVideoKey(upload)]);
+        return;
+      }
+      const slugs = new Set([...records.map(({ slug }) => slug), ...(catalog.galleryHiddenVideoSlugs ?? [])]);
+      let slug = base;
+      for (let index = 2; !current && slugs.has(slug); index++) {
+        const suffix = `-${index}`;
+        slug = base.slice(0, 120 - suffix.length).replace(/-$/, "") + suffix;
+      }
+      const fields = { ...current, ...(upload && upload.digest !== current?.digest ? upload : {}), slug, title };
+      const saved = catalog.galleryVideos ?? [];
+      catalog.galleryVideos = saved.some((record) => record.slug === slug)
+        ? saved.map((record) => record.slug === slug ? fields : record)
+        : [fields, ...saved];
+      savedSlug = slug;
+      pending = queueUnusedMedia(catalog, [current && cloudinaryVideoKey(current), upload && cloudinaryVideoKey(upload)]);
+    });
+  } catch (error) {
+    if (upload) await discardUnusedMedia(cloudinaryVideoKey(upload));
+    const message = error instanceof InputError ? error.message : "Video kaydedilemedi. Aynı dosyayı tekrar yükleyebilirsiniz.";
+    if (keepValuesOnError) return { error: message };
+    redirect(galleryVideoEditorUrl(message, id));
+  }
+  revalidateGalleryVideos();
+  if (pending) pending = await cleanPendingMedia().catch(() => pending);
+  const next = galleryVideoEditorUrl(pending ? mediaPendingMessage : "saved", savedSlug);
+  if (keepValuesOnError) return { next };
+  redirect(next);
+}
+
+export async function deleteGalleryVideo(form) {
+  await adminOnly();
+  const id = String(form.get("id") ?? "");
+  if (form.get("confirmation") !== "delete" || !/^[a-z0-9-]{1,120}$/.test(id)) {
+    redirect(galleryVideoEditorUrl("Videoyu silmek için işlemi onaylayın.", id));
+  }
+  let pending = 0;
+  try {
+    await changeCatalog((catalog) => {
+      const video = galleryVideoRecords(catalog).find(({ slug }) => slug === id);
+      if (!video) {
+        pending = catalog.pendingMediaDeletes?.length ?? 0;
+        return;
+      }
+      catalog.galleryVideos = (catalog.galleryVideos ?? []).filter(({ slug }) => slug !== id);
+      catalog.galleryHiddenVideoSlugs = [...new Set([...(catalog.galleryHiddenVideoSlugs ?? []), id])];
+      pending = queueUnusedMedia(catalog, [cloudinaryVideoKey(video)]);
+    });
+  } catch {
+    redirect(galleryVideoEditorUrl("Video silinemedi. Tekrar deneyin.", id));
+  }
+  revalidateGalleryVideos();
+  if (pending) pending = await cleanPendingMedia().catch(() => pending);
+  redirect(galleryVideoEditorUrl(pending ? "Video galeriden kaldırıldı. Cloudinary silme işlemi bekliyor." : "Video galeriden kaldırıldı."));
 }
 
 export async function saveGalleryIntro(form, keepValuesOnError = false) {
@@ -349,7 +461,7 @@ export async function saveBlogPost(form, keepValuesOnError = false) {
     return writeError(error, "blog", id, keepValuesOnError);
   }
 
-  return mutate("blog", id, (catalog) => {
+  const result = await mutate("blog", id, (catalog) => {
     const posts = blogPosts(catalog);
     const old = id ? find(posts, id) : null;
     const base = old?.slug ?? slugify(fields.title);
@@ -370,7 +482,10 @@ export async function saveBlogPost(form, keepValuesOnError = false) {
       publishedAt: old?.publishedAt ?? (fields.status === "published" && !old?.dateLabel ? now : null),
     };
     catalog.blogPosts = old ? posts.map((entry) => entry.id === id ? post : entry) : [...posts, post];
-  }, "", keepValuesOnError);
+  }, "", true);
+  if (result.error) await discardUnusedMedia(imageMediaKey(image?.url));
+  if (keepValuesOnError) return result;
+  redirect(result.next ?? editorUrl("blog", id, result.error));
 }
 
 export async function deleteBlogPost(form) {
@@ -446,6 +561,7 @@ export async function deleteCategory(form) {
   await adminOnly();
   const id = String(form.get("id") ?? "");
   await mutate("kategoriler", id, (catalog) => {
+    if (form.get("confirmation") !== "delete") throw new InputError("Kategoriyi silmek için işlemi onaylayın.");
     find(catalog.categories, id);
     if (catalog.categories.some((item) => item.parentId === id) || catalog.products.some((item) => item.categoryId === id)) {
       throw new InputError("Önce bu kategorideki ürünleri ve alt kategorileri taşıyın.");
@@ -456,6 +572,24 @@ export async function deleteCategory(form) {
 
 function imageSignature(payload) {
   return createHmac("sha256", env.ADMIN_SESSION_SECRET).update("catalog-image:").update(payload).digest();
+}
+
+function readImageReceipt(receipt) {
+  const [payload, signature, extra] = receipt.split(".");
+  if (!payload || !signature || extra !== undefined) return null;
+  const provided = Buffer.from(signature, "base64url");
+  const expected = imageSignature(payload);
+  if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) return null;
+  return JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+}
+
+export async function discardProductImage(receipt) {
+  await adminOnly();
+  const key = typeof receipt === "string" ? imageMediaKey(readImageReceipt(receipt)?.image?.url) : null;
+  if (!key) return { error: "Yüklenen görsel bulunamadı." };
+  const pending = await discardUnusedMedia(key);
+  revalidatePath("/admin");
+  return pending ? { error: "Cloudinary temizliği tamamlanmadı. Tekrar deneyin." } : {};
 }
 
 export async function uploadProductImage(form) {
@@ -491,13 +625,8 @@ function resolveImageOrder(raw, existing, productId, title) {
     if (typeof entry?.id === "string") {
       image = byId.get(entry.id);
     } else if (typeof entry?.receipt === "string") {
-      const [payload, signature, extra] = entry.receipt.split(".");
-      if (!payload || !signature || extra !== undefined) throw invalid();
-      const provided = Buffer.from(signature, "base64url");
-      const expected = imageSignature(payload);
-      if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) throw invalid();
-      const uploaded = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
-      if (uploaded.productId !== productId) throw invalid();
+      const uploaded = readImageReceipt(entry.receipt);
+      if (!uploaded || uploaded.productId !== productId) throw invalid();
       image = { ...uploaded.image, alt: `${title} ürün görseli`.slice(0, 160) };
     }
     if (!image?.id || used.has(image.id)) throw invalid();
@@ -553,7 +682,7 @@ export async function saveBrand(form, keepValuesOnError = false) {
   } catch (error) {
     return writeError(error, "markalar", id, keepValuesOnError);
   }
-  return mutate("markalar", id, (catalog) => {
+  const result = await mutate("markalar", id, (catalog) => {
     const brands = partnerBrands(catalog);
     const old = id ? find(brands, id) : null;
     const normalized = normalizeProductText(name);
@@ -571,13 +700,17 @@ export async function saveBrand(form, keepValuesOnError = false) {
         }
       }
     }
-  }, "", keepValuesOnError);
+  }, "", true);
+  if (result.error) await discardUnusedMedia(imageMediaKey(image?.url));
+  if (keepValuesOnError) return result;
+  redirect(result.next ?? editorUrl("markalar", id, result.error));
 }
 
 export async function deleteBrand(form) {
   await adminOnly();
   const id = String(form.get("id") ?? "");
   await mutate("markalar", id, (catalog) => {
+    if (form.get("confirmation") !== "delete") throw new InputError("Markayı silmek için işlemi onaylayın.");
     const brands = partnerBrands(catalog);
     const brand = find(brands, id);
     if (catalog.products.some((product) => normalizeProductText(product.brand) === normalizeProductText(brand.name))) {

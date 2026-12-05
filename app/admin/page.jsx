@@ -1,3 +1,4 @@
+import { URLSearchParams } from "node:url";
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -7,10 +8,13 @@ import { readCatalog } from "../lib/catalog-store";
 import { categoryTrail, productPath } from "../lib/catalog-view";
 import { partnerBrands } from "../lib/partner-brands";
 import { productImages } from "../lib/product-images";
-import { galleryIntroPhotos, galleryPhotos, galleryPhotoUrl } from "../lib/gallery";
+import { galleryCategories, galleryIntroPhotos, galleryPhotos, galleryPhotoUrl } from "../lib/gallery";
+import { galleryVideos, galleryVideosCategory, galleryVideosPath, galleryVideosTitle } from "../lib/gallery-videos";
+import { galleryVideoUploadConfigured } from "../lib/gallery-video-upload";
 import EditorForm from "./EditorForm";
 import BlogEditor from "./BlogEditor";
 import GalleryEditor from "./GalleryEditor";
+import GalleryVideoEditor from "./GalleryVideoEditor";
 import GalleryIntroFields from "./GalleryIntroFields";
 import HomeEditor from "./HomeEditor";
 import DeleteProduct from "./DeleteProduct";
@@ -22,6 +26,14 @@ const statuses = { draft: "Taslak", published: "Yayında", archived: "Arşivde" 
 
 function editorLink(view, id, parentId) {
   return `/admin?gorunum=${view}${id ? `&id=${id}` : ""}${parentId ? `&ust=${parentId}` : ""}#yonetim-editoru`;
+}
+
+function galleryAdminLink(category, query, id, anchor = "galeri-listesi") {
+  const params = new URLSearchParams({ gorunum: "galeri" });
+  if (category) params.set("kategori", category);
+  if (query) params.set("ara", query);
+  if (id) params.set("id", id);
+  return `/admin?${params}#${anchor}`;
 }
 
 function categoryLabel(categories, id) {
@@ -53,10 +65,7 @@ function CategoryEditor({ category, categories, parentId }) {
         <label>Kısa kategori açıklaması<textarea name="summary" defaultValue={category?.summary} rows={3} maxLength={160} /></label>
         <button className="button primary" type="submit">Kategoriyi kaydet</button>
       </EditorForm>
-      {category && <form action={deleteCategory} className="admin-delete">
-        <input type="hidden" name="id" value={category.id} />
-        <button type="submit" className="admin-danger">Kategoriyi sil</button>
-      </form>}
+      {category && <DeleteProduct id={category.id} name={category.name} action={deleteCategory} label="kategoriyi" />}
     </>
   );
 }
@@ -110,17 +119,14 @@ function BrandEditor({ brand }) {
         <ImagePicker label={brand ? "Yeni logo (isteğe bağlı)" : "Marka logosu"} required={!brand} />
         <button type="submit" className="button primary">Markayı kaydet</button>
       </EditorForm>
-      {brand && <form action={deleteBrand} className="admin-delete">
-        <input type="hidden" name="id" value={brand.id} />
-        <button type="submit" className="admin-danger">Markayı sil</button>
-      </form>}
+      {brand && <DeleteProduct id={brand.id} name={brand.name} action={deleteBrand} label="markayı" />}
     </>
   );
 }
 
 export default async function AdminPage({ searchParams }) {
   if (!(await isAdmin())) redirect("/admin/giris");
-  const [{ gorunum, id, durum, ara, ust }, catalog] = await Promise.all([searchParams, readCatalog()]);
+  const [{ gorunum, id, durum, ara, ust, kategori }, catalog] = await Promise.all([searchParams, readCatalog()]);
   const logos = [...partnerBrands(catalog)].sort((a, b) => a.name.localeCompare(b.name, "tr"));
   const categories = [...catalog.categories].sort((a, b) =>
     categoryLabel(catalog.categories, a.id).localeCompare(categoryLabel(catalog.categories, b.id), "tr"));
@@ -131,24 +137,30 @@ export default async function AdminPage({ searchParams }) {
   const brandMode = gorunum === "markalar";
   const blogMode = gorunum === "blog";
   const galleryMode = gorunum === "galeri";
+  const videoMode = galleryMode && kategori === galleryVideosCategory;
   const homeMode = gorunum === "anasayfa";
   const photos = galleryPhotos(catalog);
+  const videos = galleryMode ? galleryVideos(catalog) : [];
   const introIds = galleryMode ? galleryIntroPhotos(photos, catalog.galleryIntroIds).map(({ id }) => id) : [];
   const posts = orderedBlogPosts(catalog);
   const blogPositions = new Map(posts.map((post, index) => [post.id, index + 1]));
   const featuredPostId = posts.find((post) => post.status === "published")?.id;
   const view = categoryMode ? "kategoriler" : brandMode ? "markalar" : blogMode ? "blog" : galleryMode ? "galeri" : "urunler";
-  const items = categoryMode ? categories : brandMode ? logos : blogMode ? posts : galleryMode ? photos : [...catalog.products].sort((a, b) => a.name.localeCompare(b.name, "tr"));
-  const listTitle = categoryMode ? "Kategoriler" : brandMode ? "Markalar" : blogMode ? "Blog yazıları" : galleryMode ? "Galeri fotoğrafları" : "Ürünler";
-  const addLabel = categoryMode ? "Kategori ekle" : brandMode ? "Marka ekle" : blogMode ? "Yazı ekle" : galleryMode ? "Fotoğraf ekle" : "Ürün ekle";
-  const selected = items.find((item) => item.id === id);
+  const items = categoryMode ? categories : brandMode ? logos : blogMode ? posts : videoMode ? videos : galleryMode ? photos : [...catalog.products].sort((a, b) => a.name.localeCompare(b.name, "tr"));
+  const listTitle = categoryMode ? "Kategoriler" : brandMode ? "Markalar" : blogMode ? "Blog yazıları" : videoMode ? galleryVideosTitle : galleryMode ? "Galeri fotoğrafları" : "Ürünler";
+  const addLabel = categoryMode ? "Kategori ekle" : brandMode ? "Marka ekle" : blogMode ? "Yazı ekle" : videoMode ? "Video ekle" : galleryMode ? "Fotoğraf ekle" : "Ürün ekle";
+  const selected = items.find((item) => (videoMode ? item.slug : item.id) === id);
   const query = typeof ara === "string" ? ara.slice(0, 100) : "";
-  const list = items.filter((item) => [item.title ?? item.name, item.brand, item.model, galleryMode ? item.description : ""].join(" ").toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr")));
+  const galleryCategory = videoMode || (galleryMode && typeof kategori === "string" && Object.hasOwn(galleryCategories, kategori)) ? kategori : "";
+  const list = items.filter((item) =>
+    (!galleryCategory || videoMode || item.category === galleryCategory) &&
+    [item.title ?? item.name, item.brand, item.model, galleryMode ? item.description : ""].join(" ")
+      .toLocaleLowerCase("tr").includes(query.toLocaleLowerCase("tr")));
   return (
     <div className="container admin-container">
       <header className="admin-heading">
         <div><p className="home-kicker">CL Isıtma</p><h1>{homeMode ? "Anasayfa yönetimi" : galleryMode ? "Galeri yönetimi" : blogMode ? "Blog yönetimi" : "Katalog yönetimi"}</h1></div>
-        <div className="admin-inline"><Link href={homeMode ? "/" : galleryMode ? "/galeri" : blogMode ? "/blog" : "/urunler"} className="admin-secondary">{homeMode ? "Anasayfayı aç ↗" : galleryMode ? "Galeriyi aç ↗" : blogMode ? "Blogu aç ↗" : "Kataloğu aç ↗"}</Link>
+        <div className="admin-inline"><Link href={homeMode ? "/" : videoMode ? galleryVideosPath : galleryMode ? "/galeri" : blogMode ? "/blog" : "/urunler"} className="admin-secondary">{homeMode ? "Anasayfayı aç ↗" : videoMode ? "Videoları aç ↗" : galleryMode ? "Galeriyi aç ↗" : blogMode ? "Blogu aç ↗" : "Kataloğu aç ↗"}</Link>
           <form action={logout}><button className="admin-secondary">Çıkış yap</button></form>
         </div>
       </header>
@@ -164,7 +176,7 @@ export default async function AdminPage({ searchParams }) {
         <HomeEditor catalog={catalog} status={durum} />
       ) : (
         <>
-        {galleryMode && (
+        {galleryMode && !videoMode && (
           <section className="admin-panel admin-gallery-intro">
             <h2>Projelerimiz alanındaki 3 görseli değiştir</h2>
             <p className="store-muted">Galeri sayfasının üst bölümünde gösterilecek fotoğrafları seçin. Yeni bir görsel için önce galeriye fotoğraf ekleyin.</p>
@@ -176,31 +188,42 @@ export default async function AdminPage({ searchParams }) {
           </section>
         )}
         <div className="admin-grid">
-          <aside className="admin-panel admin-list">
+          <aside className="admin-panel admin-list" id={galleryMode ? "galeri-listesi" : undefined}>
             <header className="admin-list-heading">
               <h2>{listTitle}</h2>
-              <Link href={editorLink(view)} prefetch={false} className="button primary">{addLabel}</Link>
+              <Link href={galleryMode ? galleryAdminLink(galleryCategory, query, null, "yonetim-editoru") : editorLink(view)}
+                prefetch={false} className="button primary">{addLabel}</Link>
             </header>
+            {galleryMode && <nav className="store-tabs admin-gallery-filters" aria-label="Galeri bölümleri">
+              {[["", "Tüm fotoğraflar"], ...Object.entries(galleryCategories), [galleryVideosCategory, galleryVideosTitle]].map(([value, label]) => (
+                <Link key={value} href={galleryAdminLink(value, query)} prefetch={false}
+                  aria-current={galleryCategory === value ? "page" : undefined}>
+                  {label} ({value === galleryVideosCategory ? videos.length : value ? photos.filter((photo) => photo.category === value).length : photos.length})
+                </Link>
+              ))}
+            </nav>}
             <form className="admin-form" action="/admin">
               <input type="hidden" name="gorunum" value={view} />
+              {galleryCategory && <input type="hidden" name="kategori" value={galleryCategory} />}
               <label>Listede ara<input type="search" name="ara" defaultValue={query} maxLength={100} /></label>
+              {galleryMode && <button className="admin-secondary" type="submit">Ara</button>}
             </form>
             {blogMode && posts.length > 1 && <p className="admin-blog-order-help">İlk sıradaki yayımlanmış yazı blog sayfasında öne çıkar.</p>}
-            {list.length ? <ul className="admin-records">{list.map((item, index) => {
+            {list.length ? <ul className={galleryMode ? "admin-records admin-gallery-records" : "admin-records"}>{list.map((item, index) => {
               const image = galleryMode ? item : blogMode ? item.cover : brandMode ? item.image : categoryMode ? null : productImages(item)[0];
-              const imageSrc = image?.src ?? image?.url;
-              const active = selected?.id === item.id;
-              return <li key={item.id} className={`admin-record${active ? " is-selected" : ""}${blogMode && featuredPostId === item.id ? " is-featured" : ""}`}>
-              <Link href={editorLink(view, item.id)} prefetch={false}
+              const imageSrc = videoMode ? item.thumbnail : image?.src ?? image?.url;
+              const active = selected === item;
+              return <li key={videoMode ? item.slug : item.id} className={`admin-record${active ? " is-selected" : ""}${blogMode && featuredPostId === item.id ? " is-featured" : ""}`}>
+              <Link href={galleryMode ? galleryAdminLink(galleryCategory, query, videoMode ? item.slug : item.id, "yonetim-editoru") : editorLink(view, item.id)} prefetch={false}
                 className={`admin-record-link${categoryMode ? "" : " has-thumbnail"}`}
                 aria-current={active ? "page" : undefined}>
-                {!categoryMode && <span className={`admin-record-thumbnail${blogMode || galleryMode ? " is-blog-cover" : ""}`}>
-                  {imageSrc ? <Image src={imageSrc} alt="" fill sizes="84px" unoptimized={image?.placeholder} /> : <span>Görsel yok</span>}
+                {!categoryMode && <span className={`admin-record-thumbnail${blogMode ? " is-blog-cover" : ""}`}>
+                  {imageSrc ? <Image src={imageSrc} alt="" fill sizes={galleryMode ? "(max-width: 760px) 45vw, 180px" : "84px"} unoptimized={videoMode || image?.placeholder} /> : <span>Görsel yok</span>}
                   {blogMode && <span className="admin-record-position" aria-label={`${blogPositions.get(item.id)}. sıra`}>{blogPositions.get(item.id)}</span>}
                 </span>}
                 <span className="admin-record-copy">
                   <strong>{categoryMode ? categoryLabel(catalog.categories, item.id) : item.title ?? item.name}</strong>
-                  {galleryMode && item.description && <small>{item.description}</small>}
+                  {galleryMode && !videoMode && <small>{galleryCategories[item.category]}</small>}
                   {view === "urunler" && <small>{item.brand} · {item.model}</small>}
                   {(blogMode || view === "urunler") && <span className="admin-record-meta">
                     <small className={`admin-status admin-status-${item.status}`}>{statuses[item.status]}</small>
@@ -228,13 +251,17 @@ export default async function AdminPage({ searchParams }) {
             {!categoryMode && catalog.pendingMediaDeletes?.length > 0 && (
               <form action={retryCatalogMediaCleanup} className="admin-notice admin-inline">
                 <input type="hidden" name="view" value={view} />
-                <span>Cloudinary temizliği bekleyen {catalog.pendingMediaDeletes.length} görsel var.</span>
+                {videoMode && <input type="hidden" name="kategori" value={galleryVideosCategory} />}
+                <span>Cloudinary’de silinmeyi bekleyen {catalog.pendingMediaDeletes.length} dosya var.</span>
                 <button type="submit" className="admin-secondary">Temizliği tekrar dene</button>
               </form>
             )}
             {categoryMode ? <CategoryEditor category={selected} categories={categories} parentId={parentId} /> :
               brandMode ? <BrandEditor brand={selected} /> :
               blogMode ? <BlogEditor post={selected} /> :
+              videoMode ? <GalleryVideoEditor configured={galleryVideoUploadConfigured()} video={selected && {
+                slug: selected.slug, title: selected.title, thumbnail: selected.thumbnail, path: selected.path,
+              }} /> :
               galleryMode ? <GalleryEditor photo={selected} publicHref={selected ? galleryPhotoUrl(selected, photos.indexOf(selected)) : undefined} /> :
               <ProductEditor product={selected} categories={categories} brands={brands} />}
           </section>

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import BrandMarquee from "./components/BrandMarquee";
 import CardRail from "./components/CardRail";
 import ContactForm from "./components/ContactForm";
+import PhoneLinks from "./components/PhoneLinks";
 import HomeHero from "./components/HomeHero";
 import HomeScrollReveal from "./components/HomeScrollReveal";
 import SiteFooter from "./components/SiteFooter";
@@ -15,7 +16,7 @@ import { productPath } from "./lib/catalog-view";
 import { productImages } from "./lib/product-images";
 import { galleryPhotoUrl, galleryPhotos } from "./lib/gallery";
 import { pageMetadata } from "./lib/seo";
-import { contactPhoneHref, homeContent, orderedHomeItems, selectHomeProducts } from "./lib/home-content";
+import { contactPhones, homeContent, orderedHomeItems, selectHomeProducts } from "./lib/home-content";
 import { servicePath, services } from "./lib/services";
 
 export const metadata = pageMetadata({
@@ -91,8 +92,9 @@ async function HomeProducts() {
 
 export default async function Home() {
   await connection();
-  const { hero, slides, contact, about } = homeContent(await readCatalog());
-  const phoneHref = contactPhoneHref(contact.phone);
+  const catalog = await readCatalog();
+  const { hero, slides, contact, about } = homeContent(catalog);
+  const phones = contactPhones(catalog);
   const emailHref = `mailto:${contact.email}`;
   return (
     <>
@@ -108,7 +110,7 @@ export default async function Home() {
             </svg>
             <div>
               <h2>{contact.title}</h2>
-              <a href={phoneHref}>{contact.phone}</a>
+              <PhoneLinks phones={phones} />
               <a href={emailHref}>{contact.email}</a>
             </div>
           </div>
@@ -221,7 +223,7 @@ export default async function Home() {
               </Suspense>
             </div>
             <address className="home-contact-info" id="hizmet-bolgelerimiz">
-              <div><span>Telefon</span><a href={phoneHref}>{contact.phone}</a></div>
+              <div><span>Telefon</span><PhoneLinks phones={phones} /></div>
               <div><span>E-posta</span><a href={emailHref}>{contact.email}</a></div>
               <div><span>Adres</span><strong>{contact.address}</strong></div>
             </address>
